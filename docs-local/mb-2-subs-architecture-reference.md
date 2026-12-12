@@ -1,6 +1,6 @@
 ---
 title: "mb-2-subs-architecture-reference"
-updated: "2026-12-11"
+updated: "2026-12-12"
 doc-id: "mb-a61f64ec"
 ---
 # Mybizz-Subs — Architecture Reference
@@ -35,7 +35,7 @@ The five-app model is Mybizz-wide ([[[default:specifications-global/spec-five-ap
 | App 1 | Development workspace | `mb-2-subs-app1` | Mybizz's Anvil account | `mb-2-subs-app1.mybizz.live` |
 | App 2 | `master_template` — the published dependency | `mb-2-subs-app2` | Mybizz's Anvil account | none |
 | App 3 | `blank_client_template` — the client app | `mb-2-subs-app3` | Mybizz's Anvil account | none |
-| App 4 | Client instances, one per client | release image defined in `mb-2-subs-app4` | Hetzner and Ubicloud: one container and one database per client | the client's own domain |
+| App 4 | Client instances, one per client | release image defined in `mb-2-subs-deploy` | Hetzner and Ubicloud: one container and one database per client | the client's own domain |
 | App 5 | Mybizz management app, shared by every Mybizz business | the Mybizz management app's repository | Mybizz's Anvil account | the Mybizz management app's address |
 
 ### App 1 — development workspace
@@ -74,7 +74,31 @@ Every client instance runs App 3 on `master_template`. A form or server module a
 
 - App 3 holds only its startup module, table definitions and scheduled tasks.
 - A change needed for one client is made in App 1, tested on the test client instance, and released into `master_template`; every client instance then receives it.
-- App 3's repository and `mb-2-subs-app4` carry a README stating this rule ([[[default:adr-global/adr-client-instance-readme-five-app-system]]](C:/dev/project-library-global/adr-global/adr-client-instance-readme-five-app-system.md)); the image build stops if App 3 holds a form or server module.
+- App 3's repository and `mb-2-subs-deploy` carry a README stating this rule ([[[default:adr-global/adr-client-instance-readme-five-app-system]]](C:/dev/project-library-global/adr-global/adr-client-instance-readme-five-app-system.md)); the image build stops if App 3 holds a form or server module.
+
+### App 3 and `mb-2-subs-deploy`
+
+The method is [[[default:specifications-global/spec-client-app-and-deploy]]](C:/dev/project-library-global/specifications-global/spec-client-app-and-deploy.md). Mybizz-Subs's own contents:
+
+| Item | Mybizz-Subs |
+|---|---|
+| Tables applied | 105, as [[[mb-2-subs-project-library:docs-local/mb-2-subs-schema-scope]]](C:/dev/dev-mb-2-subs/mb-2-subs-project-library/docs-local/mb-2-subs-schema-scope.md) sets out |
+| Startup form | `auth.LoginForm` in `master_template` |
+| Anvil dependencies | `master_template`; through it, `m3` and Anvil Routing |
+| Users service settings | Email and password; two-factor authentication for every account holder, the Owner on FIDO2 |
+| Python packages | `cryptography` (the Vault), `reportlab` (invoices and quotes) |
+| Container and address | `[client-name]-subs` at the client's own domain |
+
+Scheduled tasks, in addition to those every App 3 holds:
+
+| Task | Schedule (UTC) | Feature |
+|---|---|---|
+| Demo reset: empties every table and reloads the sample data; acts only in a demo instance | Daily at 00:30 | G-14 |
+| Email archive: bodies older than 90 days moved to R2, the row kept as an index | Daily at 03:30 | G-18 |
+| Grace period: pauses each membership `past_due` longer than `membership_grace_days` | Daily at 04:00 | SUB-02 |
+| Manual-route renewals: creates each period's invoice and `membership_charges` row | Daily at 04:15 | SUB-02 |
+| Overdue invoices: marks each overdue invoice and sends its reminder | Daily at 04:45 | G-32 |
+| Exchange rates: other currencies recalculated at the official rate | Daily at 05:00 | G-34 |
 
 ---
 
