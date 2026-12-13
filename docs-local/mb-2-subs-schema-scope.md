@@ -1,6 +1,6 @@
 ---
 title: "mb-2-subs-schema-scope"
-updated: "2026-12-11"
+updated: "2026-12-13"
 doc-id: "mb-80d90755"
 ---
 # Mybizz-Subs — Schema Scope
@@ -15,7 +15,7 @@ A table with listed columns applies only those columns; every other table is app
 |---|---|---|
 | Core and Configuration | `activity_log` | All columns |
 | Core and Configuration | `business_profile` | `business_name`, `description`, `tagline`, `logo`, `business_logo`, `contact_email`, `phone`, `website_url`, `address_line_1`, `address_line_2`, `city`, `country`, `postal_code`, `timezone`, `system_currency`, `app_language`, `trade`, `entity_type`, `social_facebook`, `social_instagram`, `social_x`, `social_linkedin`, `accreditations`, `google_maps_embed_url`, `home_video_url`, `home_video_type`, `services_video_url`, `services_video_type`, `palette`, `palette_updated_at`, `homepage_template`, `blog_list_view`, `enable_comments`, `tax_country`, `home_tax_registered`, `rate_source`, `rate_timing`, `storefront_currency_mode`, `storefront_currency`, `storefront_rounding`, `storefront_margin_percent`, `tax_label`, `tax_registration_number`, `default_payment_terms_days`, `cancellation_window_hours`, `onboarding_status`, `onboarding_completed`, `onboarding_completed_at`, `legal_compliance_enabled`, `referral_banner_in_emails`, `referral_badge_on`, `referral_popup_on`, `legal_compliance_enabled_at`, `legal_ack_accepted`, `legal_ack_accepted_at`, `data_governance_ack_accepted`, `data_governance_ack_accepted_at`, `created_at`, `updated_at`, `metadata` |
-| Core and Configuration | `config` | `key`, `value`, `category`, `created_at`, `updated_at`, `updated_by`, `marketing_enabled`, `blog_enabled`, `home_config`, `invoice_sequence`, `quote_sequence`, `booking_sequence`, `order_sequence`, `r2_bucket`, `app5_endpoint`, `ses`, `demo_mode`, `legal_versions` |
+| Core and Configuration | `config` | `key`, `value`, `category`, `created_at`, `updated_at`, `updated_by`, `marketing_enabled`, `blog_enabled`, `home_config`, `invoice_sequence`, `quote_sequence`, `booking_sequence`, `order_sequence`, `r2_bucket`, `mgmt_endpoint`, `ses`, `demo_mode`, `legal_versions` |
 | Core and Configuration | `email_config` | All columns |
 | Core and Configuration | `files` | All columns |
 | Core and Configuration | `payment_config` | All columns |

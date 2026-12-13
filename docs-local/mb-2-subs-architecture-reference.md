@@ -1,6 +1,6 @@
 ---
 title: "mb-2-subs-architecture-reference"
-updated: "2026-12-12"
+updated: "2026-12-13"
 doc-id: "mb-a61f64ec"
 ---
 # Mybizz-Subs — Architecture Reference
@@ -14,7 +14,7 @@ Every feature carries the number it has in the suite feature register, `project-
 | Subject | Home |
 |---|---|
 | Suite rules, build method, common design rules | [[[default:project-suite-scope/mybizz-suite-design]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-design.md) |
-| Which global features Mybizz-Subs uses, and in what form | [[[default:project-suite-scope/mybizz-features-matrix]]](C:/dev/project-library-global/project-suite-scope/mybizz-features-matrix.md) |
+| Which global features Mybizz-Subs uses, and in what form | [[[default:docs-platform/mybizz-feature-list]]](C:/dev/project-library-global/docs-platform/mybizz-feature-list.md) |
 | Data tables and fields | [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md) (the tables Mybizz-Subs applies: `docs-local/mb-2-subs-schema-scope.md`) |
 | Stripe, Stripe Billing and Stripe Tax | [[[default:docs-platform/stripe-reference]]](C:/dev/project-library-global/docs-platform/stripe-reference.md), [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md) |
 | Roles and access | [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) |
@@ -36,7 +36,7 @@ The five-app model is Mybizz-wide ([[[default:specifications-global/spec-five-ap
 | App 2 | `master_template` — the published dependency | `mb-2-subs-app2` | Mybizz's Anvil account | none |
 | App 3 | `blank_client_template` — the client app | `mb-2-subs-app3` | Mybizz's Anvil account | none |
 | App 4 | Client instances, one per client | release image defined in `mb-2-subs-deploy` | Hetzner and Ubicloud: one container and one database per client | the client's own domain |
-| App 5 | Mybizz management app, shared by every Mybizz business | the Mybizz management app's repository | Mybizz's Anvil account | the Mybizz management app's address |
+| App 5 | Mybizz management app, shared by every project | `mb-5-mgmt` | Mybizz's Anvil account | the Mybizz management app's address |
 
 ### App 1 — development workspace
 - All feature development happens here. Holds every data table (development and test data), every form, every server module and all application code.
@@ -99,6 +99,9 @@ Scheduled tasks, in addition to those every App 3 holds:
 | Manual-route renewals: creates each period's invoice and `membership_charges` row | Daily at 04:15 | SUB-02 |
 | Overdue invoices: marks each overdue invoice and sends its reminder | Daily at 04:45 | G-32 |
 | Exchange rates: other currencies recalculated at the official rate | Daily at 05:00 | G-34 |
+| Booking reminders: email at 24 hours and 1 hour before each confirmed booking | Every 15 minutes | G-31 |
+| Email sequences and broadcasts: sends each due sequence step and scheduled broadcast | Every 15 minutes | G-19 |
+| Automation: runs each due automation rule and task reminder | Every 15 minutes | G-21 |
 
 ---
 

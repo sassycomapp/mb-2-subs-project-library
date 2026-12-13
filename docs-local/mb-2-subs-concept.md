@@ -1,6 +1,6 @@
 ---
 title: "mb-2-subs-concept"
-updated: "2026-12-11"
+updated: "2026-12-13"
 doc-id: "mb-9c100f5e"
 ---
 # Mybizz-Subs — Concept
@@ -13,7 +13,7 @@ doc-id: "mb-9c100f5e"
 
 This document is the concept of Mybizz-Subs: what the business is, who it serves, what the product does, the rules it never breaks, and its price. Every statement in it is a decision.
 
-Feature numbers are those of `mybizz-feature-register.md` in `project-library-global`: global features `G-nn`, Mybizz-Subs features `SUB-nn`. Which global features Mybizz-Subs uses, and in what form, is in `mybizz-features-matrix.md`. The suite rules are in `mybizz-suite-design.md`.
+Feature numbers are those of `mybizz-feature-register.md` in `project-library-global`: global features `G-nn`, Mybizz-Subs features `SUB-nn`. Which features Mybizz-Subs uses is in `docs-platform/mybizz-feature-list.md`. The suite rules are in `mybizz-suite-design.md`.
 
 ---
 
