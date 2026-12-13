@@ -1,6 +1,6 @@
 ---
 title: "mb-2-subs-architecture-explainer"
-updated: "2026-12-11"
+updated: "2026-12-13"
 doc-id: "mb-76427b4a"
 ---
 # Mybizz-Subs — Architecture Explainer
@@ -31,12 +31,12 @@ Every client has its own copy of Mybizz-Subs, with its own database, on its own 
 
 ---
 
-## 3. Built From Mybizz-CS and Mybizz-Shop
+## 3. Built From Mybizz-CS and Mybizz-Ecom
 
-Mybizz-Subs is built last of the four products. By then Mybizz-CS has proven the common part (website, CRM, email, invoicing, accounts, AI, voice, booking and the selling module), and Mybizz-Shop has proven shipping.
+Mybizz-Subs is built last of the four products. By then Mybizz-CS has proven the common part (website, CRM, email, invoicing, accounts, AI, voice, booking and the selling module), and Mybizz-Ecom has proven shipping.
 
 - Mybizz-Subs's workshop starts as a copy of Mybizz-CS's workshop, with the Mybizz-CS features a membership business does not need taken out: session packages, orders for delivered work and time tracking.
-- Shipping is copied in from Mybizz-Shop.
+- Shipping is copied in from Mybizz-Ecom.
 - The membership features are then added: plans, recurring billing, member access and the membership website layouts.
 
 **Why:** every shared feature is already built and tested once, so Mybizz-Subs spends its effort only on what is new. Each product keeps its own copy of the code, so a change to one product can never break another.
@@ -115,7 +115,7 @@ Classes are sessions with a set number of places, shown on the timetable. A memb
 
 ## 12. What Has to Happen Before Launch
 
-- Mybizz-CS and Mybizz-Shop are complete, so the proven code of both is ready to copy.
+- Mybizz-CS and Mybizz-Ecom are complete, so the proven code of both is ready to copy.
 - The Stripe Billing flow passes its tests in Stripe's test mode: joining by card and by Direct Debit, renewal, failed payment and recovery, pause, plan change and cancellation.
 - The Easyship flow for box orders passes its tests.
 - Sample data for membership trades is ready for the demo app and for new clients.

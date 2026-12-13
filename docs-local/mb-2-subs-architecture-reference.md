@@ -138,7 +138,7 @@ Procedure detail: [[[default:specifications-global/spec-client-activation-runboo
 
 ## 6. Development Workflow
 
-- Mybizz-Subs is built after Mybizz-Shop, by the build method of `mybizz-suite-design.md` section 3.1. App 1 starts from a copy of Mybizz-CS's App 1 code for the common part, the selling module and the booking engine, and from Mybizz-Shop's code for shipping (G-42). No code is shared at runtime.
+- Mybizz-Subs is built after Mybizz-Ecom, by the build method of `mybizz-suite-design.md` section 3.1. App 1 starts from a copy of Mybizz-CS's App 1 code for the common part, the selling module and the booking engine, and from Mybizz-Ecom's code for shipping (G-42). No code is shared at runtime.
 - The Mybizz-CS features that Mybizz-Subs does not use (CS-01 to CS-05) are removed from the copy; the Mybizz-Subs features (SUB-01 to SUB-04) are added.
 - Agents work in the local copy of App 1; the developer pushes to GitHub; Anvil syncs from GitHub.
 - Changes made in the Anvil Designer are pulled into the local copy before any agent edits code.
@@ -304,7 +304,7 @@ Every global feature is built to its one design in `project-library-global`, in 
 | G-36 | Stripe disputes | As Mybizz-CS. |
 | G-37 | Consumer protection rule sets | As Mybizz-CS; a plan's notice period and minimum term are checked against the member's country's rule set at joining. |
 | G-38 to G-41 | Selling module | As Mybizz-CS; a plan's `product_discount_percent` applies to a member's product orders. |
-| G-42 | Shipping by Easyship | As Mybizz-Shop, for box orders and posted product orders (section 12.7). |
+| G-42 | Shipping by Easyship | As Mybizz-Ecom, for box orders and posted product orders (section 12.7). |
 
 ---
 

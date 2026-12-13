@@ -1,6 +1,6 @@
 ---
 title: "mb-2-subs-feature-list"
-updated: "2026-12-11"
+updated: "2026-12-13"
 doc-id: "mb-48d16e39"
 ---
 # Mybizz-Subs — Feature List
@@ -253,7 +253,7 @@ Every feature a client of Mybizz-Subs receives, by category. This list is the si
 
 ## 31. Not included
 
-- No shopping cart, storefront, discount codes, returns of shipped goods, product feeds or gift cards: those are Mybizz-Shop features.
+- No shopping cart, storefront, discount codes, returns of shipped goods, product feeds or gift cards: those are Mybizz-Ecom features.
 - No quizzes, grading or certificates.
 - No turnstiles or door locks: check-in is by QR code.
 - No native mobile apps: Mybizz-Subs runs in the browser on every screen size.

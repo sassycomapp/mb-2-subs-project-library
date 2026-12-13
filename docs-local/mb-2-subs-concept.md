@@ -129,7 +129,7 @@ Mybizz-Subs uses every global feature in full (G-01 to G-41), except booking (G-
 ## 8. What Mybizz-Subs Is Not
 
 - Not a merchant of record: the client is the seller and accounts for its own tax.
-- Not a shop: no cart, storefront, discounts, returns of shipped goods, product feeds or gift cards; those are Mybizz-Shop features.
+- Not a shop: no cart, storefront, discounts, returns of shipped goods, product feeds or gift cards; those are Mybizz-Ecom features.
 - Not a learning management system: no quizzes, grading or certificates.
 - Not an access-control hardware system: no turnstiles or door locks; check-in is by QR code.
 - No native mobile apps; Mybizz-Subs runs in the browser on every screen size.
@@ -147,7 +147,7 @@ Mybizz-Subs uses every global feature in full (G-01 to G-41), except booking (G-
 
 ## 10. How Mybizz-Subs Is Built
 
-Mybizz-Subs is built through PDLF after Mybizz-Shop, by the method in section 3 of `mybizz-suite-design.md`. It enters PDLF as a new application with context: this concept, its schema scope and the global documents.
+Mybizz-Subs is built through PDLF after Mybizz-Ecom, by the method in section 3 of `mybizz-suite-design.md`. It enters PDLF as a new application with context: this concept, its schema scope and the global documents.
 
 ---
 
