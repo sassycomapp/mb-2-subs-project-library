@@ -25,7 +25,7 @@ A table with listed columns applies only those columns; every other table is app
 | Core and Configuration | `users` | All columns |
 | Core and Configuration | `vault` | All columns |
 | Core and Configuration | `ai_usage` | All columns |
-| Services and Bookings | `services` | `service_id`, `name`, `slug`, `description`, `category`, `pricing_model`, `price`, `duration_minutes`, `hourly_rate`, `providers`, `meeting_types`, `travel_buffer_minutes`, `buffer_minutes`, `is_group`, `required_resources`, `payment_option`, `deposit_amount`, `tax_code`, `free_cancel_hours`, `refund_percentage`, `no_show_forfeit_deposit`, `payment_terms_days`, `intake_schema_id`, `images`, `video_url`, `video_type`, `is_active`, `created_at`, `updated_at`, `metadata` |
+| Services and Bookings | `services` | `service_id`, `name`, `slug`, `description`, `category`, `pricing_model`, `price`, `duration_minutes`, `hourly_rate`, `practitioners`, `meeting_types`, `travel_buffer_minutes`, `buffer_minutes`, `is_group`, `required_resources`, `payment_option`, `deposit_amount`, `tax_code`, `free_cancel_hours`, `refund_percentage`, `no_show_forfeit_deposit`, `payment_terms_days`, `intake_schema_id`, `images`, `video_url`, `video_type`, `is_active`, `created_at`, `updated_at`, `metadata` |
 | Services and Bookings | `resources` | All columns |
 | Services and Bookings | `group_sessions` | All columns |
 | Services and Bookings | `availability_rules` | All columns |
@@ -78,7 +78,7 @@ A table with listed columns applies only those columns; every other table is app
 | Reviews | `testimonials` | All columns |
 | Summary and Health | `daily_summary` | `date`, `total_revenue`, `revenue_by_service`, `booking_count`, `new_contacts`, `created_at`, `updated_at` |
 | Summary and Health | `service_performance` | All columns |
-| Summary and Health | `provider_performance` | All columns |
+| Summary and Health | `practitioner_performance` | All columns |
 | Summary and Health | `campaign_metrics` | All columns |
 | Summary and Health | `health_log` | All columns |
 | Summary and Health | `error_log` | All columns |
