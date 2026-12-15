@@ -1,6 +1,6 @@
 ---
 title: "mb-2-subs-architecture-explainer"
-updated: "2026-12-13"
+updated: "2026-12-15"
 doc-id: "mb-76427b4a"
 ---
 # Mybizz-Subs — Architecture Explainer
@@ -31,15 +31,14 @@ Every client has its own copy of Mybizz-Subs, with its own database, on its own 
 
 ---
 
-## 3. Built From Mybizz-CS and Mybizz-Ecom
+## 3. Built From the Global Designs
 
-Mybizz-Subs is built last of the four products. By then Mybizz-CS has proven the common part (website, CRM, email, invoicing, accounts, AI, voice, booking and the selling module), and Mybizz-Ecom has proven shipping.
+Mybizz-Subs is its own application. Every feature it shares with other Mybizz applications (website, CRM, email, invoicing, accounts, AI, voice, booking, the selling module and shipping) is designed once in `project-library-global`, and Mybizz-Subs builds its own instance of each from that design.
 
-- Mybizz-Subs's workshop starts as a copy of Mybizz-CS's workshop, with the Mybizz-CS features a membership business does not need taken out: session packages, orders for delivered work and time tracking.
-- Shipping is copied in from Mybizz-Ecom.
+- Mybizz-Subs builds only the global features a membership business needs; session packages, orders for delivered work and time tracking are not among them.
 - The membership features are then added: plans, recurring billing, member access and the membership website layouts.
 
-**Why:** every shared feature is already built and tested once, so Mybizz-Subs spends its effort only on what is new. Each product keeps its own copy of the code, so a change to one product can never break another.
+**Why:** every shared feature has one design, so Mybizz-Subs spends its design effort only on what is new. Mybizz-Subs builds and keeps its own code, so a change to another application can never break it, and it needs no other application to exist.
 
 ---
 
@@ -101,7 +100,7 @@ A member who joined online cancels online, in the customer portal, at any time. 
 
 ## 10. Classes and Bookings
 
-Classes are sessions with a set number of places, shown on the timetable. A member books in the customer portal. The plan says how many bookings a period includes, or that bookings are unlimited; a booking beyond the allowance, or by a non-member, is paid like any other sale. One-to-one appointments, such as personal training, use the same booking engine as Mybizz-CS.
+Classes are sessions with a set number of places, shown on the timetable. A member books in the customer portal. The plan says how many bookings a period includes, or that bookings are unlimited; a booking beyond the allowance, or by a non-member, is paid like any other sale. One-to-one appointments, such as personal training, use the global booking engine (G-31).
 
 ---
 
@@ -115,7 +114,7 @@ Classes are sessions with a set number of places, shown on the timetable. A memb
 
 ## 12. What Has to Happen Before Launch
 
-- Mybizz-CS and Mybizz-Ecom are complete, so the proven code of both is ready to copy.
+- Every global feature Mybizz-Subs uses is built and passes its tests in Mybizz-Subs's own App 1.
 - The Stripe Billing flow passes its tests in Stripe's test mode: joining by card and by Direct Debit, renewal, failed payment and recovery, pause, plan change and cancellation.
 - The Easyship flow for box orders passes its tests.
 - Sample data for membership trades is ready for the demo app and for new clients.

@@ -1,6 +1,6 @@
 ---
 title: "mb-2-subs-architecture-reference"
-updated: "2026-12-13"
+updated: "2026-12-15"
 doc-id: "mb-a61f64ec"
 ---
 # Mybizz-Subs — Architecture Reference
@@ -138,8 +138,8 @@ Procedure detail: [[[default:specifications-global/spec-client-activation-runboo
 
 ## 6. Development Workflow
 
-- Mybizz-Subs is built after Mybizz-Ecom, by the build method of `mybizz-suite-design.md` section 3.1. App 1 starts from a copy of Mybizz-CS's App 1 code for the common part, the selling module and the booking engine, and from Mybizz-Ecom's code for shipping (G-42). No code is shared at runtime.
-- The Mybizz-CS features that Mybizz-Subs does not use (CS-01 to CS-05) are removed from the copy; the Mybizz-Subs features (SUB-01 to SUB-04) are added.
+- Mybizz-Subs is built in its own App 1, by the build method of `mybizz-suite-design.md` section 3. Every global feature it uses, the selling module, the booking engine and shipping (G-42) included, is built from its one design in `project-library-global`. No design or code is taken from another application.
+- The Mybizz-Subs features (SUB-01 to SUB-04) are built from this project library.
 - Agents work in the local copy of App 1; the developer pushes to GitHub; Anvil syncs from GitHub.
 - Changes made in the Anvil Designer are pulled into the local copy before any agent edits code.
 - Server functions for a feature are written first; then `mb-form-builder` builds the feature's forms from the approved screen requirements; then the Anvil agent wires the forms to the server functions.
@@ -149,7 +149,7 @@ Procedure detail: [[[default:specifications-global/spec-client-activation-runboo
 
 ## 7. Package Structure
 
-Feature-based organisation, the packages of Mybizz-CS without its own features, plus the selling module, shipping and the Mybizz-Subs packages.
+Feature-based organisation: the packages of the global features Mybizz-Subs uses, the selling module and shipping included, plus the Mybizz-Subs packages.
 
 ```
 client_code/
@@ -173,7 +173,7 @@ server_code/
 - `plans/` and `server_plans/` hold SUB-01: plans, box contents and the Stripe product and price for each plan.
 - `memberships/` and `server_memberships/` hold SUB-02: joining, the Stripe Billing webhooks, renewals, pauses, plan changes, cancellations and the manual payment route.
 - `member_access/` and `server_access/` hold SUB-03: the access check, members-only content, courses, the membership card and check-in.
-- `server_payments/` holds invoices, payments, refunds and the Stripe gateway, as in Mybizz-CS; `server_memberships/` calls it and never calls Stripe for payments of its own outside Stripe Billing.
+- `server_payments/` holds invoices, payments, refunds and the Stripe gateway, as the global design of G-32 sets out; `server_memberships/` calls it and never calls Stripe for payments of its own outside Stripe Billing.
 - `selling/` and `server_selling/` hold the selling module (G-38 to G-41); `shipping/` and `server_shipping/` hold Easyship (G-42).
 - `shared/translations/` holds one phrase file per app language (G-06).
 
@@ -262,49 +262,49 @@ Account                            (always)
 
 ## 11. Global Features
 
-Every global feature is built to its one design in `project-library-global`, in the form the features matrix gives Mybizz-Subs, starting from Mybizz-CS's proven code (section 6). The table states where Mybizz-Subs's form differs from Mybizz-CS's.
+Every global feature is built to its one design in `project-library-global`, in the form the features matrix gives Mybizz-Subs. The table states the Mybizz-Subs form of each; "As designed" means the global design with no variation.
 
 | No. | Feature | Mybizz-Subs form |
 |---|---|---|
-| G-01 | Accounts, roles and sign-in | As Mybizz-CS. |
-| G-02 | The Vault | As Mybizz-CS; also holds the Easyship API token. |
-| G-03 | Registration, onboarding and setup wizard | As Mybizz-CS; the contact import also maps existing members to a plan, created as memberships on the `manual` route until each member joins on Stripe. |
-| G-04 | Settings hub | As Mybizz-CS, plus a Memberships tab (grace period, membership numbering, Direct Debit on or off) and a Shipping tab (Easyship token, parcel defaults). |
-| G-05 | Dashboard and analytics | As Mybizz-CS, with the membership metrics of section 12.5. |
-| G-06 | Ease of use, help and language | As Mybizz-CS. |
-| G-07 | Help, support tickets and feedback | As Mybizz-CS. |
-| G-08 | Data, backups and history | As Mybizz-CS; Stripe Billing and Easyship webhook payloads are written to R2 like every other. |
-| G-09 | Security and compliance | As Mybizz-CS. |
-| G-10 | Design system | As Mybizz-CS. |
+| G-01 | Accounts, roles and sign-in | As designed. |
+| G-02 | The Vault | As designed; also holds the Easyship API token. |
+| G-03 | Registration, onboarding and setup wizard | As designed; the contact import also maps existing members to a plan, created as memberships on the `manual` route until each member joins on Stripe. |
+| G-04 | Settings hub | As designed, plus a Memberships tab (grace period, membership numbering, Direct Debit on or off) and a Shipping tab (Easyship token, parcel defaults). |
+| G-05 | Dashboard and analytics | As designed, with the membership metrics of section 12.5. |
+| G-06 | Ease of use, help and language | As designed. |
+| G-07 | Help, support tickets and feedback | As designed. |
+| G-08 | Data, backups and history | As designed; Stripe Billing and Easyship webhook payloads are written to R2 like every other. |
+| G-09 | Security and compliance | As designed. |
+| G-10 | Design system | As designed. |
 | G-11 | Hosting | Section 4. |
 | G-12 | Mybizz management app | Section 1 (App 5) and section 5. |
-| G-13 | Plan, billing and referrals | As Mybizz-CS. |
-| G-14 | Demo and trial | As Mybizz-CS, with Mybizz-Subs sample data; joining a plan runs on Stripe Billing in Stripe's test mode. |
+| G-13 | Plan, billing and referrals | As designed. |
+| G-14 | Demo and trial | As designed, with Mybizz-Subs sample data; joining a plan runs on Stripe Billing in Stripe's test mode. |
 | G-15 | Sample data | Section 14. |
-| G-16 | CRM | As Mybizz-CS; the timeline also shows membership events, charges and check-ins. Members are contacts with status Customer. |
-| G-17 | Sales pipeline, companies and quotes | As Mybizz-CS. |
-| G-18 | Email | As Mybizz-CS (domain mailboxes and team inbox). |
-| G-19 | Marketing email | As Mybizz-CS; membership status is a segment condition. |
-| G-20 | Lead capture | As Mybizz-CS; the funnel's last step is a plan's Join page. |
-| G-21 | Tasks and automation | As Mybizz-CS; membership events are triggers (section 12.5). |
-| G-22 | AI layer and assists | As Mybizz-CS: Mybizz's keys through App 5. The service-description assist writes plan and product descriptions; the sentiment and booking-insight assists read members and classes. |
-| G-23 | WhatsUp voice | As Mybizz-CS; voice queries and the briefing include renewals, overdue members and today's classes. |
-| G-24 | Reviews and testimonials | As Mybizz-CS; the review request goes to a member after the first month and after a completed class. |
+| G-16 | CRM | As designed; the timeline also shows membership events, charges and check-ins. Members are contacts with status Customer. |
+| G-17 | Sales pipeline, companies and quotes | As designed. |
+| G-18 | Email | As designed (domain mailboxes and team inbox). |
+| G-19 | Marketing email | As designed; membership status is a segment condition. |
+| G-20 | Lead capture | As designed; the funnel's last step is a plan's Join page. |
+| G-21 | Tasks and automation | As designed; membership events are triggers (section 12.5). |
+| G-22 | AI layer and assists | As designed: Mybizz's keys through App 5. The service-description assist writes plan and product descriptions; the sentiment and booking-insight assists read members and classes. |
+| G-23 | WhatsUp voice | As designed; voice queries and the briefing include renewals, overdue members and today's classes. |
+| G-24 | Reviews and testimonials | As designed; the review request goes to a member after the first month and after a completed class. |
 | G-25 | Customer portal | Section 9 (CustomerLayout) and section 12.3. |
-| G-26 | Clause Builder | As Mybizz-CS; joining a plan is an acceptance point. |
-| G-27 | Public website | As Mybizz-CS, with the layouts of SUB-04. |
-| G-28 | Landing pages | As Mybizz-CS; a landing page may carry a plan's Join button. |
-| G-29 | Visual and media presentation | As Mybizz-CS. |
-| G-30 | Blog and content | As Mybizz-CS; a post may be members-only (SUB-03). |
+| G-26 | Clause Builder | As designed; joining a plan is an acceptance point. |
+| G-27 | Public website | As designed, with the layouts of SUB-04. |
+| G-28 | Landing pages | As designed; a landing page may carry a plan's Join button. |
+| G-29 | Visual and media presentation | As designed. |
+| G-30 | Blog and content | As designed; a post may be members-only (SUB-03). |
 | G-31 | Booking and scheduling | The reduced form of section 12.6. |
-| G-32 | Invoicing and payments | As Mybizz-CS, for every sale except a `stripe`-route membership charge, which Stripe Billing invoices (section 12.2). |
-| G-33 | Tax by Stripe Tax Basic | As Mybizz-CS; Stripe Billing calculates the tax of each membership charge with automatic tax. |
-| G-34 | System and display currencies | As Mybizz-CS; each plan's Stripe price is in the system currency and carries a currency option for each other currency the website charges in. |
-| G-35 | Built-in accounts | As Mybizz-CS; membership charges enter the books under Stripe's invoice number. |
-| G-36 | Stripe disputes | As Mybizz-CS. |
-| G-37 | Consumer protection rule sets | As Mybizz-CS; a plan's notice period and minimum term are checked against the member's country's rule set at joining. |
-| G-38 to G-41 | Selling module | As Mybizz-CS; a plan's `product_discount_percent` applies to a member's product orders. |
-| G-42 | Shipping by Easyship | As Mybizz-Ecom, for box orders and posted product orders (section 12.7). |
+| G-32 | Invoicing and payments | As designed, for every sale except a `stripe`-route membership charge, which Stripe Billing invoices (section 12.2). |
+| G-33 | Tax by Stripe Tax Basic | As designed; Stripe Billing calculates the tax of each membership charge with automatic tax. |
+| G-34 | System and display currencies | As designed; each plan's Stripe price is in the system currency and carries a currency option for each other currency the website charges in. |
+| G-35 | Built-in accounts | As designed; membership charges enter the books under Stripe's invoice number. |
+| G-36 | Stripe disputes | As designed. |
+| G-37 | Consumer protection rule sets | As designed; a plan's notice period and minimum term are checked against the member's country's rule set at joining. |
+| G-38 to G-41 | Selling module | As designed; a plan's `product_discount_percent` applies to a member's product orders. |
+| G-42 | Shipping by Easyship | As designed, for box orders and posted product orders (section 12.7). |
 
 ---
 
@@ -350,7 +350,7 @@ Tables and fields are in `authoritative-schema.md` section 27 and the tables of 
 - The one Mybizz booking engine, on `services`, `resources`, `group_sessions`, `availability_rules`, `availability_exceptions`, `bookings`, `recurring_series` and `calendar_connections`.
 - Classes are group sessions with a place limit, usually recurring; the timetable shows classes by week.
 - A member books in the customer portal. The server counts the member's bookings in the current membership period against the plan's `booking_allowance` (empty = unlimited) and one-to-one sessions against `one_to_one_allowance`; within the allowance the booking costs nothing further. Beyond it, or for a non-member, the service's price is paid by Stripe Checkout (G-32).
-- One-to-one appointments, rooms and equipment, reminders, cancellation and the optional Google Calendar busy-time sync are as in Mybizz-CS.
+- One-to-one appointments, rooms and equipment, reminders, cancellation and the optional Google Calendar busy-time sync follow the global design of G-31.
 - Not used: meeting at the customer's location, deposits and pay-on-the-day for members; packages (CS-03), orders for delivered work (CS-02) and time tracking (CS-04).
 
 ### 12.7 G-42 Shipping for subscription boxes
@@ -385,7 +385,7 @@ Tables and fields are in `authoritative-schema.md` section 27 and the tables of 
 
 - Provisioning loads three months of sample data for the client's trade, in the client's system currency and app language: plans, members on every status, membership events and charges, classes and bookings, check-ins, a course with progress, products and box orders.
 - Sample memberships use the `manual` route and never reach Stripe; sample contacts use `example.com` addresses. The email, reminder, renewal, campaign, payment and shipping services and the accounts export skip every sample record.
-- Every sample row is recorded in `sample_rows`; the banner, the Clear sample data button and the clearing task are as in Mybizz-CS.
+- Every sample row is recorded in `sample_rows`; the banner, the Clear sample data button and the clearing task follow the global design of G-15.
 
 ---
 

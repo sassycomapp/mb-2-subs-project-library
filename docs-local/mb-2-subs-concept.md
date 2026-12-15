@@ -1,6 +1,6 @@
 ---
 title: "mb-2-subs-concept"
-updated: "2026-12-13"
+updated: "2026-12-15"
 doc-id: "mb-9c100f5e"
 ---
 # Mybizz-Subs — Concept
@@ -80,7 +80,7 @@ The Mybizz nomenclature applies (`spec-nomenclature.md`).
 
 Mybizz-Subs uses every global feature in full (G-01 to G-41), except booking (G-31), which it uses in the reduced form below, and shipping (G-42), which it uses for subscription boxes and posted orders.
 
-- **G-31 Booking and scheduling:** classes and group sessions with a set number of places, booked by members in the customer portal; a plan may include a number of bookings per period or unlimited bookings; one-to-one appointments for personal training or coaching, from the same booking engine as Mybizz-CS.
+- **G-31 Booking and scheduling:** classes and group sessions with a set number of places, booked by members in the customer portal; a plan may include a number of bookings per period or unlimited bookings; one-to-one appointments for personal training or coaching, from the global booking engine (G-31).
 - **G-38 to G-41 Selling module:** a retail shelf (drinks, kit, merchandise) and digital downloads, sold online for collection or at the counter, on one order or invoice with a membership.
 - **G-42 Shipping:** each renewal of a subscription box plan creates the box's order for the period, taking its products from stock; the team packs it, buys the label through the client's own Easyship account, and the subscriber receives the tracking link. Selling-module orders can be posted the same way.
 
@@ -117,7 +117,7 @@ Mybizz-Subs uses every global feature in full (G-01 to G-41), except booking (G-
 
 ## 7. Price and Sales
 
-- **£119 a month, or £1,190 a year** on the annual plan (two months free), with unlimited team members.
+- **£119 a month, or £1,190 a year** on the annual plan, with unlimited team members.
 - **Enterprise plan:** £299 a month or £2,990 a year, on a dedicated server, for a client whose load outgrows a shared server.
 - **Referral concession:** one free month on the next annual subscription per referred new annual client, up to 5.
 - Month-to-month, no contract. Assisted setup costs one month's subscription, once.
@@ -147,7 +147,7 @@ Mybizz-Subs uses every global feature in full (G-01 to G-41), except booking (G-
 
 ## 10. How Mybizz-Subs Is Built
 
-Mybizz-Subs is built through PDLF after Mybizz-Ecom, by the method in section 3 of `mybizz-suite-design.md`. It enters PDLF as a new application with context: this concept, its schema scope and the global documents.
+Mybizz-Subs is built through PDLF, by the method in section 3 of `mybizz-suite-design.md`. It enters PDLF as a new application with context: this concept, its schema scope and the global documents.
 
 ---
 

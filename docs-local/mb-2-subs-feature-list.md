@@ -1,6 +1,6 @@
 ---
 title: "mb-2-subs-feature-list"
-updated: "2026-12-13"
+updated: "2026-12-15"
 doc-id: "mb-48d16e39"
 ---
 # Mybizz-Subs — Feature List
@@ -104,7 +104,7 @@ Every feature a client of Mybizz-Subs receives, by category. This list is the si
 
 - Classes and group sessions with a set number of places, shown on the timetable.
 - Members book classes in the customer portal, within the member's plan's booking allowance.
-- One-to-one appointments for personal training or coaching, from the same booking engine as Mybizz-CS.
+- One-to-one appointments for personal training or coaching, from the global booking engine (G-31).
 - Calendar in month, week and day views; business hours, instructor schedules, blocked dates and exceptions.
 - Rooms and equipment booked with the class or appointment.
 - Reminders 24 hours and 1 hour before.
