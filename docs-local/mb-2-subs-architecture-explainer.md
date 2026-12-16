@@ -1,6 +1,6 @@
 ---
 title: "mb-2-subs-architecture-explainer"
-updated: "2026-12-15"
+updated: "2026-12-16"
 doc-id: "mb-76427b4a"
 ---
 # Mybizz-Subs — Architecture Explainer
@@ -17,7 +17,7 @@ Mybizz-Subs is one Mybizz business. Like every Mybizz business, it is made of fi
 - **App 2** is the finished product. When App 1 is ready, a copy of it is released into App 2. App 2 holds every screen and every piece of logic.
 - **App 3** is the empty shell a client gets. It holds the list of tables, the startup routine and the scheduled jobs, and it relies on App 2 for everything else.
 - **App 4** is a client's own running copy: App 3 and App 2 together, with the client's own data. Every client has one, and each one runs on Mybizz's own Hetzner servers.
-- **App 5** is Mybizz's control room. One control room serves every Mybizz business. App 5 signs up clients, starts each client's copy, updates every copy, and shows whether each copy is healthy.
+- **Mgmt** is Mybizz's control room. One control room serves every Mybizz business. Mgmt signs up clients, starts each client's copy, updates every copy, and shows whether each copy is healthy.
 
 **Why:** building once in App 1 and releasing to App 2 means every client gets every fix at the same moment. Keeping App 3 empty means no client copy can drift away from the product.
 
@@ -100,7 +100,7 @@ A member who joined online cancels online, in the customer portal, at any time. 
 
 ## 10. Classes and Bookings
 
-Classes are sessions with a set number of places, shown on the timetable. A member books in the customer portal. The plan says how many bookings a period includes, or that bookings are unlimited; a booking beyond the allowance, or by a non-member, is paid like any other sale. One-to-one appointments, such as personal training, use the global booking engine (G-31).
+Classes are sessions with a set number of places, shown on the timetable. A member books in the customer portal. The plan says how many bookings a period includes, or that bookings are unlimited; a booking beyond the allowance, or by a non-member, is paid like any other sale. One-to-one appointments, such as personal training, use the global booking engine (f-031).
 
 ---
 

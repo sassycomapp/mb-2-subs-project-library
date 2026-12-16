@@ -1,6 +1,6 @@
 ---
 title: "mb-2-subs-concept"
-updated: "2026-12-15"
+updated: "2026-12-16"
 doc-id: "mb-9c100f5e"
 ---
 # Mybizz-Subs — Concept
@@ -13,7 +13,7 @@ doc-id: "mb-9c100f5e"
 
 This document is the concept of Mybizz-Subs: what the business is, who it serves, what the product does, the rules it never breaks, and its price. Every statement in it is a decision.
 
-Feature numbers are those of `mybizz-feature-register.md` in `project-library-global`: global features `G-nn`, Mybizz-Subs features `SUB-nn`. Which features Mybizz-Subs uses is in `docs-platform/mybizz-feature-list.md`. The suite rules are in `mybizz-suite-design.md`.
+Feature numbers (`f-nnn`), and which features Mybizz-Subs uses, are in `mybizz-feature-register.md` in `project-library-global`. The suite rules are in `mybizz-suite-design.md`.
 
 ---
 
@@ -69,7 +69,7 @@ The Mybizz nomenclature applies (`spec-nomenclature.md`).
 2. **No Mybizz transaction fee.** Mybizz takes nothing from a client's sales; the client pays only Stripe's own fees.
 3. **Tax recorded once.** Every subscription charge has its tax worked out and recorded by Stripe Tax Basic exactly once, through Stripe Billing.
 4. **Access follows payment.** A member's access is granted, paused and ended by the membership's status, never by hand-editing access rights.
-5. **Cancelling is as easy as joining.** A member who joined online can cancel online, in the customer portal, at any time, with the notice the plan states. Consumer cancellation rights are never reduced below the member's country's rules (G-37).
+5. **Cancelling is as easy as joining.** A member who joined online can cancel online, in the customer portal, at any time, with the notice the plan states. Consumer cancellation rights are never reduced below the member's country's rules (f-037).
 6. **Nothing is overwritten.** Memberships, charges, pauses and cancellations are recorded as history; a membership is ended, never deleted.
 
 ---
@@ -78,39 +78,39 @@ The Mybizz nomenclature applies (`spec-nomenclature.md`).
 
 ### 6.1 Global features used
 
-Mybizz-Subs uses every global feature in full (G-01 to G-41), except booking (G-31), which it uses in the reduced form below, and shipping (G-42), which it uses for subscription boxes and posted orders.
+Mybizz-Subs uses every global feature in full (f-001 to f-041), except booking (f-031), which it uses in the reduced form below, and shipping (f-042), which it uses for subscription boxes and posted orders.
 
-- **G-31 Booking and scheduling:** classes and group sessions with a set number of places, booked by members in the customer portal; a plan may include a number of bookings per period or unlimited bookings; one-to-one appointments for personal training or coaching, from the global booking engine (G-31).
-- **G-38 to G-41 Selling module:** a retail shelf (drinks, kit, merchandise) and digital downloads, sold online for collection or at the counter, on one order or invoice with a membership.
-- **G-42 Shipping:** each renewal of a subscription box plan creates the box's order for the period, taking its products from stock; the team packs it, buys the label through the client's own Easyship account, and the subscriber receives the tracking link. Selling-module orders can be posted the same way.
+- **f-031 Booking and scheduling:** classes and group sessions with a set number of places, booked by members in the customer portal; a plan may include a number of bookings per period or unlimited bookings; one-to-one appointments for personal training or coaching, from the global booking engine (f-031).
+- **f-038 to f-041 Selling module:** a retail shelf (drinks, kit, merchandise) and digital downloads, sold online for collection or at the counter, on one order or invoice with a membership.
+- **f-042 Shipping:** each renewal of a subscription box plan creates the box's order for the period, taking its products from stock; the team packs it, buys the label through the client's own Easyship account, and the subscriber receives the tracking link. Selling-module orders can be posted the same way.
 
-### 6.2 SUB-01 Membership plans
+### 6.2 f-050 Membership plans
 
 - Plans with a name, description, price in the system currency, billing interval (weekly, monthly, quarterly or yearly), optional joining fee, optional free or reduced first period, minimum term and notice period.
 - Each plan states the access it gives: members-only content, class booking allowance, one-to-one sessions, and discounts on selling-module products. A box plan states the products of each period's box and the delivery address it ships to.
 - Plans are draft, on sale or retired. A retired plan stays with its existing members until each membership ends or moves to another plan.
 - Plans are shown on the website's pricing page and on landing pages, with a Join button.
 
-### 6.3 SUB-02 Recurring billing by Stripe Billing
+### 6.3 f-051 Recurring billing by Stripe Billing
 
-- A visitor joins on Stripe Checkout in subscription mode; the member is created, or matched by email, as a contact in the CRM (G-16).
-- Stripe Billing charges each renewal on the client's own Stripe account and issues the invoice for the charge, with tax by Stripe Tax Basic. Mybizz records every paid, failed and refunded charge in the client's books (G-35) under Stripe's invoice number, through Stripe's webhooks.
+- A visitor joins on Stripe Checkout in subscription mode; the member is created, or matched by email, as a contact in the CRM (f-016).
+- Stripe Billing charges each renewal on the client's own Stripe account and issues the invoice for the charge, with tax by Stripe Tax Basic. Mybizz records every paid, failed and refunded charge in the client's books (f-035) under Stripe's invoice number, through Stripe's webhooks.
 - Failed payments are retried by Stripe; the member receives a card-update link; the Owner sees overdue members on the dashboard and in a list. A membership still unpaid after the client's grace period is paused, and its access with it.
-- Members update their card, view their invoices and cancel in the customer portal (G-25).
+- Members update their card, view their invoices and cancel in the customer portal (f-025).
 - Team members upgrade, downgrade, pause and resume a membership; plan changes are prorated by Stripe.
 - Members pay by card or by Direct Debit through Stripe Checkout: Bacs Direct Debit in the UK, SEPA Direct Debit in the EU, ACH in the US and pre-authorised debit in Canada. Direct Debit is offered for recurring memberships only.
-- A member who pays by bank transfer or cash is invoiced by Mybizz at each renewal (G-32) with the client's invoice terms; a team member records the payment.
+- A member who pays by bank transfer or cash is invoiced by Mybizz at each renewal (f-032) with the client's invoice terms; a team member records the payment.
 
-### 6.4 SUB-03 Member access
+### 6.4 f-052 Member access
 
 - Members-only pages, videos and downloads on the client's website, shown to members whose plan includes them.
 - Courses as ordered series of members-only pages and videos, with each member's progress.
 - A membership card in the customer portal with a QR code; team members scan it at the door to check the member in, and attendance is recorded.
 - Access is worked out from the membership status at every request, on the server.
 
-### 6.5 SUB-04 Website layouts for membership businesses
+### 6.5 f-053 Website layouts for membership businesses
 
-- Homepage layouts for studios and gyms, clubs, communities and courses, and retainer-based services, built from the common website sections (G-27).
+- Homepage layouts for studios and gyms, clubs, communities and courses, and retainer-based services, built from the common website sections (f-027).
 - A pricing page that compares the plans, and a class timetable page.
 
 ---
@@ -141,13 +141,13 @@ Mybizz-Subs uses every global feature in full (G-01 to G-41), except booking (G-
 - The five-app structure, one instance and one database per client, client data in the client's own R2 bucket, hosting on Hetzner, as `mybizz-suite-design.md` and the `project-library-global` specifications set out.
 - Stripe Billing is reached with the official Stripe Python library and the client's restricted key from the Vault, with the permissions for products, prices, subscriptions, invoices, Checkout and the customer portal added to the key the common part already uses.
 - Stripe webhooks for subscriptions and invoices are verified by signature and handled once by event id, as every Mybizz webhook is.
-- Mybizz-Subs's tables are the subscription tables of `authoritative-schema.md` (SUB-01 to SUB-03), selected in `mb-2-subs-schema-scope.md`.
+- Mybizz-Subs's tables are those of the features and parts the feature register gives it, each in its feature's `schema.md`.
 
 ---
 
 ## 10. How Mybizz-Subs Is Built
 
-Mybizz-Subs is built through PDLF, by the method in section 3 of `mybizz-suite-design.md`. It enters PDLF as a new application with context: this concept, its schema scope and the global documents.
+Mybizz-Subs is built through PDLF, by the method in section 3 of `mybizz-suite-design.md`. It enters PDLF as a new application with context: this concept, its feature folders and the global documents.
 
 ---
 
