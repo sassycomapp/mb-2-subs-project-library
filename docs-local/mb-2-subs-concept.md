@@ -111,12 +111,8 @@ Each is described in its feature folder, `features/mb-2-subs-f-nnn/`:
 
 ## 7. Price and Sales
 
-- **£119 a month, or £1,190 a year** on the annual plan, with unlimited team members.
-- **Enterprise plan:** £299 a month or £2,990 a year, on a dedicated server, for a client whose load outgrows a shared server. Enterprise is one suite-wide hosting plan for every Mybizz platform application, defined in [[[default:adr-global/adr-tiers-model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md); every feature and every release arrives on the same day as for every other client instance, with no custom features.
-- **Referral concession:** one free month on the next annual subscription per referred new annual client, up to 5, as [[[default:shared-features/shared-f-013/specification]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md) sets out.
-- Month-to-month, no contract; cancel at any time, effective at the end of the paid month. Assisted setup costs one month's subscription, once.
-- Sold and billed through Paddle by Mybizz.
-- **Costs outside the price, paid by the client:** Stripe's own payment, Billing and Tax fees; Easyship's own fees and postage; the client's domain name; Cloudflare R2 storage above the free tier.
+- Prices, plans, terms, assisted setup and the Enterprise plan: [[[default:adr-global/adr-tiers-model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md); unlimited team members.
+- Billing through Paddle and the referral credit: [[[default:shared-features/shared-f-013/scope]]](C:/dev/project-library-global/shared-features/shared-f-013/scope.md).
 
 ---
 
