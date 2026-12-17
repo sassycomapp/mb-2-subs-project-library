@@ -94,7 +94,6 @@ Scheduled tasks, in addition to those every App 3 holds:
 | Task | Schedule (UTC) | Feature |
 |---|---|---|
 | Demo reset: empties every table and reloads the sample data; acts only in a demo instance | Daily at 00:30 | f-014 |
-| Email archive: bodies older than 90 days moved to R2, the row kept as an index | Daily at 03:30 | f-018 |
 | Grace period: pauses each membership `past_due` longer than `membership_grace_days` | Daily at 04:00 | f-051 |
 | Manual-route renewals: creates each period's invoice and `membership_charges` row | Daily at 04:15 | f-051 |
 | Overdue invoices: marks each overdue invoice and sends its reminder | Daily at 04:45 | f-032 |
