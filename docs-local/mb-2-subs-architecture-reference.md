@@ -86,7 +86,7 @@ The method is [[[default:specifications-global/spec-client-app-and-deploy]]](C:/
 | Startup form | `auth.LoginForm` in `master_template` |
 | Anvil dependencies | `master_template`; through it, `m3` and Anvil Routing |
 | Users service settings | f-001 |
-| Python packages | `cryptography` (the Vault), `reportlab` (invoices and quotes) |
+| Python packages | `pyotp` (the Vault code), `reportlab` (invoices and quotes) |
 | Container and address | `[client-name]-subs` at the client's own domain |
 
 Scheduled tasks, in addition to those every App 3 holds:
@@ -127,7 +127,7 @@ Scheduled tasks, in addition to those every App 3 holds:
 
 1. The client registers on mybizz.live and pays through Paddle checkout. Mgmt creates the client record and the client reference number. As part of registration, the client opens a free Cloudflare account in the client's own name, switches R2 on, adds the client's domain to Cloudflare DNS, and invites Mybizz's Cloudflare user as a member with the roles Cloudflare R2 Admin and DNS.
 2. Mgmt's New client action creates the client's database and database user, the instance's `encryption_key`, Bearer token and container `[client-name]-subs` from the current release image; the App Server builds the client's tables.
-3. Mgmt accepts the client's Cloudflare invitation, creates the client's R2 bucket and a token for that bucket only, creates the client's Amazon SES tenant, domain identity, receipt rule and scoped AWS keys, and writes every key into the instance's Vault.
+3. Mgmt accepts the client's Cloudflare invitation, creates the client's R2 bucket and a token for that bucket only, creates the client's Amazon SES tenant, domain identity, receipt rule and scoped AWS keys, and writes every key into the client's settings file as platform credentials (f-002).
 4. Mgmt loads the sample data for the client's trade (section 14).
 5. The client completes the onboarding wizard (f-003). Its payment gateway step stores the client's Stripe restricted key, with the Mybizz-Subs permissions of [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md) (products and prices, subscriptions, invoices, customer portal), and registers the subscription and invoice webhooks. Its domain step has Mgmt write the client's DNS records.
 6. The client's Easyship API token is entered in Settings when the client first sells a box plan or posts an order (f-042); it is held in the Vault.
@@ -269,7 +269,7 @@ Every global feature is built to its one design in `project-library-global`, in 
 | f-001 | Accounts, roles and sign-in | As designed. |
 | f-002 | The Vault | As designed; also holds the Easyship API token. |
 | f-003 | Registration, onboarding and setup wizard | As designed; the contact import also maps existing members to a plan, created as memberships on the `manual` route until each member joins on Stripe. |
-| f-004 | Settings hub | As designed, plus a Memberships tab (grace period, membership numbering, Direct Debit on or off) and a Shipping tab (Easyship token, parcel defaults). |
+| f-004 | Settings hub and business profile | As designed; the `mb-2-subs` tabs, including Memberships and Shipping, are in [[[default:shared-features/shared-f-004/specification]]](C:/dev/project-library-global/shared-features/shared-f-004/specification.md) section 1.2. |
 | f-005 | Dashboard and analytics | As designed, with the membership metrics of section 12.5. |
 | f-006 | Ease of use, help and language | As designed. |
 | f-007 | Help, support tickets and feedback | As designed. |
