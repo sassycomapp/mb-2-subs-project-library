@@ -1,6 +1,6 @@
 ---
 title: "mb-2-subs-f-050-schema"
-updated: "2026-12-16"
+updated: "2026-12-17"
 doc-id: "mb-e11f62d8"
 ---
 # mb-2-subs-f-050 — Schema
@@ -76,6 +76,23 @@ The history of every membership (f-051). Append-only.
 | `actor_user_id` | link → users | When `actor` is `user` |
 | `stripe_event_id` | string | When the event came from Stripe; duplicates ignored |
 | `created_at` | datetime | |
+
+## `membership_summary`
+Membership figures per day, by the business's time zone, written through f-005's summary task (`shared-f-005` scope rule 3); shown by the cards `members`, `recurring_revenue` and `member_payments` and the alert `failed_member_payments` of its specification 1.2 and 1.3.
+
+| Column | Type | Notes |
+|---|---|---|
+| `date` | date | Unique |
+| `active_members` | number | |
+| `new_members` | number | |
+| `paused_members` | number | |
+| `ended_members` | number | |
+| `overdue_members` | number | (f-051) |
+| `failed_payments` | number | Membership payments failed (f-051) |
+| `recovered_payments` | number | Membership payments recovered (f-051) |
+| `recurring_revenue` | number | Active memberships' prices as a monthly amount, in cents of the system currency |
+| `created_at` | datetime | |
+| `updated_at` | datetime | When the row was last changed |
 
 ## `box_contents`
 What each period's box holds (f-050, f-042). One row per plan, period and variant.

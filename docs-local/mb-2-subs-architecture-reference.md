@@ -315,7 +315,7 @@ The specifications of Mybizz-Subs's own features, f-050 to f-053, are in their f
 Each feature's tables are in the `schema.md` of its feature folder.
 
 ### 12.5 Membership metrics and automation
-- The nightly summary task adds to `daily_summary` the active, new, paused and ended members, overdue members, failed and recovered payments, and monthly recurring revenue (the sum of active memberships' prices converted to a monthly amount, in the system currency).
+- Membership figures are written to `membership_summary` (`mb-2-subs-f-050` schema) through f-005's summary task; their cards and alert are in [[[default:shared-features/shared-f-005/specification]]](C:/dev/project-library-global/shared-features/shared-f-005/specification.md) sections 1.2 and 1.3.
 - Automation triggers (f-021): `membership_joined`, `membership_payment_failed`, `membership_recovered`, `membership_paused`, `membership_cancel_requested`, `membership_ended`. Ready-made rules: a welcome sequence on joining, a task on a failed payment, and a win-back sequence 30 days after a membership ends.
 
 ### 12.6 f-031 Booking, Mybizz-Subs form
