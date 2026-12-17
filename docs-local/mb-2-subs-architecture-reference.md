@@ -85,7 +85,7 @@ The method is [[[default:specifications-global/spec-client-app-and-deploy]]](C:/
 | Tables applied | the tables of the features and parts the feature register gives it, each in its feature's `schema.md` |
 | Startup form | `auth.LoginForm` in `master_template` |
 | Anvil dependencies | `master_template`; through it, `m3` and Anvil Routing |
-| Users service settings | Email and password; two-factor authentication for every account holder, the Owner on FIDO2 |
+| Users service settings | f-001 |
 | Python packages | `cryptography` (the Vault), `reportlab` (invoices and quotes) |
 | Container and address | `[client-name]-subs` at the client's own domain |
 
@@ -255,8 +255,8 @@ Account                            (always)
 ## 10. Startup and Authentication Routing
 
 - The startup form is `auth.LoginForm`. Its `__init__` checks authentication and routes before `init_components()`: a team member → `DashboardForm` in AdminLayout; a customer → the customer portal in CustomerLayout; not signed in → the sign-in form. `open_form()` in `__init__` is always followed by `return`.
-- Anvil Users service: email and password; two-factor authentication for every account holder, the Owner on FIDO2 ([[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md)).
-- A visitor who joins a plan receives an emailed link to set the portal password; no password is ever sent by email.
+- Anvil Users service: f-001 ([[[default:shared-features/shared-f-001/specification]]](C:/dev/project-library-global/shared-features/shared-f-001/specification.md)).
+- A visitor who joins a plan receives an emailed link to set the portal password (f-001).
 
 ---
 
