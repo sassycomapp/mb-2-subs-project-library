@@ -1,6 +1,6 @@
 ---
 title: "mb-2-subs-concept"
-updated: "2026-12-16"
+updated: "2026-12-17"
 doc-id: "mb-9c100f5e"
 ---
 # Mybizz-Subs — Concept
@@ -13,15 +13,18 @@ doc-id: "mb-9c100f5e"
 
 This document is the concept of Mybizz-Subs: what the business is, who it serves, what the product does, the rules it never breaks, and its price. Every statement in it is a decision.
 
-Feature numbers (`f-nnn`), and which features Mybizz-Subs uses, are in `mybizz-feature-register.md` in `project-library-global`. The suite rules are in `mybizz-suite-design.md`.
+Feature numbers (`f-nnn`), and which features Mybizz-Subs uses, are in `mybizz-feature-register.md` in `project-library-global`. The suite rules are in `mybizz-suite-design.md`. Mybizz-Subs's own features are scoped and specified in their feature folders, `features/mb-2-subs-f-nnn/`, and placed in the architecture by `mb-2-subs-architecture-reference.md`, which `mb-2-subs-architecture-explainer.md` explains.
 
 ---
 
 ## 1. What Mybizz-Subs Is
 
-Mybizz-Subs is a complete online business platform for businesses whose income is recurring memberships and subscriptions, sold as a subscription. Mybizz-Subs is one of the Mybizz businesses, with the slug `mb-2-subs`.
+Mybizz-Subs is a complete online business platform for businesses whose income is recurring memberships and subscriptions, sold as a subscription. Mybizz-Subs is one of the four Mybizz applications (Mybizz-FDA, Mybizz-Subs, Mybizz-CS and Mybizz-Ecom), with the slug `mb-2-subs`. Each application is separate and shares nothing with another at runtime; features common to several applications are designed once ([[[default:project-suite-scope/mybizz-suite-design]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-design.md) section 2).
 
-Every client receives its own isolated application instance with the Mybizz common part (website, CRM, email on the client's own domain, marketing, invoicing and payments, built-in accounts, the Clause Builder, reviews, AI and voice, the customer portal, the dashboard, backups and data ownership), the selling module, class booking, shipping by Easyship, and the subscription part: membership plans, recurring billing by Stripe Billing on the client's own Stripe account, and member access.
+Mybizz-Subs is built from two parts:
+
+- **The common part**, designed once in `project-library-global` for every Mybizz application (the shared features of the suite feature register): website, blog and landing pages, CRM, email on the client's own domain with a team inbox, marketing sequences and broadcasts, invoicing and payments with invoice terms, built-in accounts, the Clause Builder, reviews, AI assists and voice, booking, the customer portal, the dashboard, backups and data ownership, security with two-factor authentication, design and support.
+- **The Subs part:** the global selling module (catalogue, stock, orders including counter sales, collection and digital downloads: f-038 to f-041), shipping labels through Easyship for subscription boxes and posted orders (f-042.1), and the features that only Mybizz-Subs has (f-050 to f-053): membership plans, recurring billing by Stripe Billing on the client's own Stripe account, member access, and website layouts for membership businesses.
 
 **Promise:** one subscription runs the whole membership business: the members, their payments, their access, the marketing and the books, with nothing extra to buy.
 
@@ -44,8 +47,9 @@ Every client receives its own isolated application instance with the Mybizz comm
 - Membership communities, online courses and content creators with paid members-only content.
 - Subscription box businesses that post a box of products to each subscriber on every renewal: food and drink, beauty, hobby, book and pet boxes.
 - Service businesses billed on a monthly retainer: bookkeeping, IT support, maintenance plans, coaching programmes.
-- Size: from one person to a team of about fifty, with unlimited team members.
-- Markets: the United Kingdom, the European Union, the United States and Canada.
+- **Sales model:** to private members, to business members (for example a retainer client), or both.
+- **Size:** from one person to a team of about fifty, with unlimited team members. A client whose load outgrows a standard client instance moves to the Enterprise plan (section 7).
+- **Markets:** the United Kingdom, the European Union, the United States and Canada.
 
 **The common workflow Mybizz-Subs serves:** visitor → member signs up to a plan → recurring payment → access and bookings → renewal, upgrade, pause or cancellation.
 
@@ -55,10 +59,12 @@ Every client receives its own isolated application instance with the Mybizz comm
 
 The Mybizz nomenclature applies (`spec-nomenclature.md`).
 
+- **Mybizz:** the business that provides Mybizz-Subs to clients.
 - **Client:** the business that subscribes to Mybizz-Subs and receives its own client instance.
 - **Customer:** a client's own customer. A **member** is a customer with an active, paused or past membership.
 - **Team member:** a user with the role Owner, Manager, Admin or Staff.
 - **Visitor:** someone viewing the client's public website without signing in.
+- **Provider:** an outside service the client connects with the client's own account: Stripe, Stripe Tax, Easyship, Cloudflare.
 - **Plan:** a membership the client sells, with its price, billing interval and the access it gives.
 
 ---
@@ -71,6 +77,10 @@ The Mybizz nomenclature applies (`spec-nomenclature.md`).
 4. **Access follows payment.** A member's access is granted, paused and ended by the membership's status, never by hand-editing access rights.
 5. **Cancelling is as easy as joining.** A member who joined online can cancel online, in the customer portal, at any time, with the notice the plan states. Consumer cancellation rights are never reduced below the member's country's rules (f-037).
 6. **Nothing is overwritten.** Memberships, charges, pauses and cancellations are recorded as history; a membership is ended, never deleted.
+7. **One price, everything included.** No add-ons, no feature tiers, no per-user charges.
+8. **The client owns the client's data,** kept in the client's own Cloudflare R2 storage, and leaves with all of the data at any time.
+9. **One client, one instance, one database.** No client shares a database with another client.
+10. **The client is responsible for the client's legal and tax obligations,** accepted at onboarding through the legal responsibility acknowledgement. Stripe Tax Basic calculates and records tax; tax registration, returns and payment are the client's own responsibility.
 
 ---
 
@@ -78,69 +88,51 @@ The Mybizz nomenclature applies (`spec-nomenclature.md`).
 
 ### 6.1 Global features used
 
-Mybizz-Subs uses every global feature in full (f-001 to f-041), except booking (f-031), which it uses in the reduced form below, and shipping (f-042), which it uses for subscription boxes and posted orders.
+Mybizz-Subs uses the shared features and parts the feature register gives it (f-001 to f-042), with booking (f-031) in the form below and shipping (f-042) for subscription boxes and posted orders.
 
 - **f-031 Booking and scheduling:** classes and group sessions with a set number of places, booked by members in the customer portal; a plan may include a number of bookings per period or unlimited bookings; one-to-one appointments for personal training or coaching, from the global booking engine (f-031).
 - **f-038 to f-041 Selling module:** a retail shelf (drinks, kit, merchandise) and digital downloads, sold online for collection or at the counter, on one order or invoice with a membership.
 - **f-042 Shipping:** each renewal of a subscription box plan creates the box's order for the period, taking its products from stock; the team packs it, buys the label through the client's own Easyship account, and the subscriber receives the tracking link. Selling-module orders can be posted the same way.
 
-### 6.2 f-050 Membership plans
+### 6.2 Mybizz-Subs's own features
 
-- Plans with a name, description, price in the system currency, billing interval (weekly, monthly, quarterly or yearly), optional joining fee, optional free or reduced first period, minimum term and notice period.
-- Each plan states the access it gives: members-only content, class booking allowance, one-to-one sessions, and discounts on selling-module products. A box plan states the products of each period's box and the delivery address it ships to.
-- Plans are draft, on sale or retired. A retired plan stays with its existing members until each membership ends or moves to another plan.
-- Plans are shown on the website's pricing page and on landing pages, with a Join button.
+Each is described in its feature folder, `features/mb-2-subs-f-nnn/`:
 
-### 6.3 f-051 Recurring billing by Stripe Billing
-
-- A visitor joins on Stripe Checkout in subscription mode; the member is created, or matched by email, as a contact in the CRM (f-016).
-- Stripe Billing charges each renewal on the client's own Stripe account and issues the invoice for the charge, with tax by Stripe Tax Basic. Mybizz records every paid, failed and refunded charge in the client's books (f-035) under Stripe's invoice number, through Stripe's webhooks.
-- Failed payments are retried by Stripe; the member receives a card-update link; the Owner sees overdue members on the dashboard and in a list. A membership still unpaid after the client's grace period is paused, and its access with it.
-- Members update their card, view their invoices and cancel in the customer portal (f-025).
-- Team members upgrade, downgrade, pause and resume a membership; plan changes are prorated by Stripe.
-- Members pay by card or by Direct Debit through Stripe Checkout: Bacs Direct Debit in the UK, SEPA Direct Debit in the EU, ACH in the US and pre-authorised debit in Canada. Direct Debit is offered for recurring memberships only.
-- A member who pays by bank transfer or cash is invoiced by Mybizz at each renewal (f-032) with the client's invoice terms; a team member records the payment.
-
-### 6.4 f-052 Member access
-
-- Members-only pages, videos and downloads on the client's website, shown to members whose plan includes them.
-- Courses as ordered series of members-only pages and videos, with each member's progress.
-- A membership card in the customer portal with a QR code; team members scan it at the door to check the member in, and attendance is recorded.
-- Access is worked out from the membership status at every request, on the server.
-
-### 6.5 f-053 Website layouts for membership businesses
-
-- Homepage layouts for studios and gyms, clubs, communities and courses, and retainer-based services, built from the common website sections (f-027).
-- A pricing page that compares the plans, and a class timetable page.
+| Feature | Name |
+|---|---|
+| f-050 | Membership plans |
+| f-051 | Recurring billing by Stripe Billing, with Direct Debit for memberships |
+| f-052 | Member access |
+| f-053 | Website layouts for membership businesses |
 
 ---
 
 ## 7. Price and Sales
 
 - **£119 a month, or £1,190 a year** on the annual plan, with unlimited team members.
-- **Enterprise plan:** £299 a month or £2,990 a year, on a dedicated server, for a client whose load outgrows a shared server.
-- **Referral concession:** one free month on the next annual subscription per referred new annual client, up to 5.
-- Month-to-month, no contract. Assisted setup costs one month's subscription, once.
-- Sold and billed through Paddle by Mybizz-Live.
+- **Enterprise plan:** £299 a month or £2,990 a year, on a dedicated server, for a client whose load outgrows a shared server. Enterprise is one suite-wide hosting plan for every Mybizz platform application, defined in [[[default:adr-global/adr-tiers-model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md); every feature and every release arrives on the same day as for every other client instance, with no custom features.
+- **Referral concession:** one free month on the next annual subscription per referred new annual client, up to 5, as [[[default:shared-features/shared-f-013/specification]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md) sets out.
+- Month-to-month, no contract; cancel at any time, effective at the end of the paid month. Assisted setup costs one month's subscription, once.
+- Sold and billed through Paddle by Mybizz.
 - **Costs outside the price, paid by the client:** Stripe's own payment, Billing and Tax fees; Easyship's own fees and postage; the client's domain name; Cloudflare R2 storage above the free tier.
 
 ---
 
 ## 8. What Mybizz-Subs Is Not
 
+- Not a marketplace: each client runs the client's own membership business on the client's own domain.
 - Not a merchant of record: the client is the seller and accounts for its own tax.
 - Not a shop: no cart, storefront, discounts, returns of shipped goods, product feeds or gift cards; those are Mybizz-Ecom features.
 - Not a learning management system: no quizzes, grading or certificates.
 - Not an access-control hardware system: no turnstiles or door locks; check-in is by QR code.
+- No custom features or custom code for a client.
 - No native mobile apps; Mybizz-Subs runs in the browser on every screen size.
 
 ---
 
 ## 9. Architectural Parameters
 
-- The five-app structure, one instance and one database per client, client data in the client's own R2 bucket, hosting on Hetzner, as `mybizz-suite-design.md` and the `project-library-global` specifications set out.
-- Stripe Billing is reached with the official Stripe Python library and the client's restricted key from the Vault, with the permissions for products, prices, subscriptions, invoices, Checkout and the customer portal added to the key the common part already uses.
-- Stripe webhooks for subscriptions and invoices are verified by signature and handled once by event id, as every Mybizz webhook is.
+- `mb-2-subs-architecture-reference.md` states the architecture: the five-app structure, one instance and one database per client, client data in the client's own R2 bucket, hosting on Hetzner, and the Stripe Billing integration, as `mybizz-suite-design.md` and the `project-library-global` specifications set out.
 - Mybizz-Subs's tables are those of the features and parts the feature register gives it, each in its feature's `schema.md`.
 
 ---
@@ -155,7 +147,19 @@ Mybizz-Subs is built through PDLF, by the method in section 3 of `mybizz-suite-d
 
 - Time from sign-up to the first member paying online: under 7 days.
 - Failed renewals recovered by retries and card updates: above 50%.
-- Monthly client churn below 3%.
+- Mybizz's business measures for Mybizz-Subs are in [[[data-mybizz-mgt:business/mybizz-subs/mybizz-subs-business-plan]]](C:/data-mybizz-mgt/business/mybizz-subs/mybizz-subs-business-plan.md).
+
+---
+
+## 12. Risks and How Mybizz-Subs Answers Them
+
+| Risk | Answer |
+|---|---|
+| Renewal payments fail | Stripe retries the payment, the member receives a card-update link, the Owner sees overdue members, and a membership still unpaid after the grace period is paused with its access (f-051) |
+| Consumer subscription law varies by country | Consumer protection rule sets per country (f-037), and online cancellation as easy as joining (Hard Rule 5) |
+| Disputes, chargebacks and Direct Debit claims | Disputes arrive with deadlines, alerts and an evidence pack (f-036) |
+| Providers change terms or prices | The client's own Stripe and Easyship accounts carry the providers' terms; Stripe is the one payment provider of every Mybizz application |
+| Load spikes, such as members booking classes when a timetable opens | Each client runs in a separate container, and a client that outgrows a standard client instance moves to the Enterprise plan on a dedicated server |
 
 ---
 
