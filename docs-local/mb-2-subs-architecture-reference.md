@@ -115,9 +115,7 @@ Scheduled tasks, in addition to those every App 3 holds:
 
 ## 4. Hosting and Capacity (f-011)
 
-- Each client instance runs in its own container (1 GiB memory) on a Mybizz Hetzner application server, with its own database in Mybizz's Ubicloud service, as [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) sets out, sharing servers and the database service with the instances of every other Mybizz platform application.
-- The Enterprise plan runs the client's instance alone on a dedicated application server.
-- Usage reporting, automatic resizing, fair-use limits and notifications are those of every Mybizz platform application ([[[default:shared-features/shared-f-011/decisions/adr-automatic-resizing]]](C:/dev/project-library-global/shared-features/shared-f-011/decisions/adr-automatic-resizing.md), [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md)). Each instance also reports its active member count and its last renewal processed.
+- Hosting, capacity, resizing, fair use and the Enterprise plan: [[[default:shared-features/shared-f-011/scope]]](C:/dev/project-library-global/shared-features/shared-f-011/scope.md). Each instance also reports its active member count and its last renewal processed.
 - Heavy jobs run as background tasks: imports, exports, backups, AI generation, briefings, campaign sending, inbound email processing, renewal box orders and manual-route renewal invoices.
 
 ---
