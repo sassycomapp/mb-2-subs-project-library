@@ -1,6 +1,6 @@
 ---
 title: "mb-2-subs-architecture-reference"
-updated: "2026-12-16"
+updated: "2026-12-17"
 doc-id: "mb-a61f64ec"
 ---
 # Mybizz-Subs — Architecture Reference
@@ -346,7 +346,7 @@ Each feature's tables are in the `schema.md` of its feature folder.
 | Shipping | Easyship, on the client's own Easyship account |
 | Email | Amazon SES (sending, receiving, tracking), one tenant per client |
 | AI text | The Mybizz AI layer, on Mybizz's keys through Mgmt |
-| Speech | Groq Whisper (speech to text); browser SpeechSynthesis and Groq speech (text to speech), through Mgmt |
+| Speech | Groq Whisper (speech to text) and Amazon Polly in the application's language (text to speech), through Mgmt; browser SpeechSynthesis in the same language if Polly does not answer |
 | Storage, backups, history | Cloudflare R2 in the client's own account |
 | Client billing | Paddle, through Mgmt |
 | DNS | Cloudflare (the client's domain and mybizz.live) |
