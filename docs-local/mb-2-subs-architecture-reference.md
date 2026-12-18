@@ -284,7 +284,7 @@ Every global feature is built to its one design in `project-library-global`, in 
 | f-020 | Lead capture | As designed; the funnel's last step is a plan's Join page. |
 | f-021 | Tasks and automation | As designed; membership events are triggers (section 12.5). |
 | f-022 | AI layer and assists | As designed: Mybizz's keys through Mgmt. The service-description assist writes plan and product descriptions; the sentiment and booking-insight assists read members and classes. |
-| f-023 | WhatsUp voice | As designed; voice queries and the briefing include renewals, overdue members and today's classes. |
+| f-023 | WhatsUp voice | As designed; Mybizz-Subs registers voice questions and briefing lines for renewals, overdue members and today's classes (f-023 specification 1.4, 1.7). |
 | f-024 | Reviews and testimonials | As designed; the review request goes to a member after the first month and after a completed class. |
 | f-025 | Customer portal | Section 9 (CustomerLayout) and section 12.3. |
 | f-026 | Clause Builder | As designed; joining a plan is an acceptance point. |
@@ -342,7 +342,7 @@ Each feature's tables are in the `schema.md` of its feature folder.
 | Shipping | Easyship, on the client's own Easyship account |
 | Email | Amazon SES (sending, receiving, tracking), one tenant per client |
 | AI text | The Mybizz AI layer, on Mybizz's keys through Mgmt |
-| Speech | Groq Whisper (speech to text) and Amazon Polly in the application's language (text to speech), through Mgmt; browser SpeechSynthesis in the same language if Polly does not answer |
+| Speech | Groq Whisper (speech to text) and Amazon Polly in the listener's language (text to speech), through Mgmt; browser SpeechSynthesis in the same language if Polly does not answer |
 | Storage, backups, history | Cloudflare R2 in the client's own account |
 | Client billing | Paddle, through Mgmt |
 | DNS | Cloudflare (the client's domain and mybizz.live) |
