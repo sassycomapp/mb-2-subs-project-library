@@ -125,9 +125,8 @@ Scheduled tasks, in addition to those every App 3 holds:
 1. The client registers on mybizz.live and pays through Paddle checkout. Mgmt creates the client record and the client reference number. As part of registration, the client opens a free Cloudflare account in the client's own name, switches R2 on, adds the client's domain to Cloudflare DNS, and invites Mybizz's Cloudflare user as a member with the roles Cloudflare R2 Admin and DNS.
 2. Mgmt's New client action creates the client's database and database user, the instance's `encryption_key`, Bearer token and container `[client-name]-subs` from the current release image; the App Server builds the client's tables.
 3. Mgmt accepts the client's Cloudflare invitation, creates the client's R2 bucket and a token for that bucket only, creates the client's Amazon SES tenant, domain identity, receipt rule and scoped AWS keys, and writes every key into the client's settings file as platform credentials (f-002).
-4. Mgmt loads the sample data for the client's trade (section 14).
-5. The client completes the onboarding wizard (f-003). Its payment gateway step stores the client's Stripe restricted key, with the Mybizz-Subs permissions of [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md) (products and prices, subscriptions, invoices, customer portal), and registers the subscription and invoice webhooks. Its domain step has Mgmt write the client's DNS records.
-6. The client's Easyship API token is entered in Settings when the client first sells a box plan or posts an order (f-042); it is held in the Vault.
+4. The client completes the onboarding wizard (f-003); when the wizard finishes, the instance loads the sample business of the client's trade (section 14). Its payment gateway step stores the client's Stripe restricted key, with the Mybizz-Subs permissions of [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md) (products and prices, subscriptions, invoices, customer portal), and registers the subscription and invoice webhooks. Its domain step has Mgmt write the client's DNS records.
+5. The client's Easyship API token is entered in Settings when the client first sells a box plan or posts an order (f-042); it is held in the Vault.
 
 Procedure detail: [[[default:specifications-global/spec-client-activation-runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md).
 
@@ -352,9 +351,7 @@ Each feature's tables are in the `schema.md` of its feature folder.
 
 ## 14. Sample Data (f-015)
 
-- Provisioning loads three months of sample data for the client's trade, in the client's system currency and app language: plans, members on every status, membership events and charges, classes and bookings, check-ins, a course with progress, products and box orders.
-- Sample memberships use the `manual` route and never reach Stripe; sample contacts use `example.com` addresses. The email, reminder, renewal, campaign, payment and shipping services and the accounts export skip every sample record.
-- Every sample row is recorded in `sample_rows`; the banner, the Clear sample data button and the clearing task follow the global design of f-015.
+Designed in [[[default:shared-features/shared-f-015/scope]]](C:/dev/project-library-global/shared-features/shared-f-015/scope.md). Mybizz-Subs has one sample business per trade group (decision 29): fitness studio, club or association, online community and courses, subscription box, and retainer service; the demo app uses the fitness studio. Each holds three months of plans, members on every status, membership events and charges, classes and bookings, check-ins, a course with progress, products and box orders. Sample memberships use the `manual` route and never reach Stripe.
 
 ---
 
