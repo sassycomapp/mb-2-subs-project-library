@@ -286,7 +286,7 @@ Every global feature is built to its one design in `project-library-global`, in 
 | f-022 | AI layer and assists | As designed: Mybizz's keys through Mgmt. The service-description assist writes plan and product descriptions; the sentiment and booking-insight assists read members and classes. |
 | f-023 | WhatsUp voice | As designed; Mybizz-Subs registers voice questions and briefing lines for renewals, overdue members and today's classes (f-023 specification 1.4, 1.7). |
 | f-024 | Reviews and testimonials | As designed; Mybizz-Subs registers its review triggers, a completed class and 30 days after a membership starts (f-024 specification 1.1 step 1). |
-| f-025 | Customer portal | Section 9 (CustomerLayout) and section 12.3. |
+| f-025 | Customer portal | As designed; Mybizz-Subs's own sections are those of section 9 (CustomerLayout navigation). |
 | f-026 | Clause Builder | As designed; joining a plan is an acceptance point. |
 | f-027 | Public website | As designed, with the layouts of f-053. |
 | f-028 | Landing pages | As designed; a landing page may carry a plan's Join button. |
