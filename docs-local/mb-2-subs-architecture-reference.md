@@ -1,6 +1,6 @@
 ---
 title: "mb-2-subs-architecture-reference"
-updated: "2026-12-17"
+updated: "2026-12-18"
 doc-id: "mb-a61f64ec"
 ---
 # Mybizz-Subs — Architecture Reference
@@ -93,7 +93,7 @@ Scheduled tasks, in addition to those every App 3 holds:
 
 | Task | Schedule (UTC) | Feature |
 |---|---|---|
-| Demo reset: empties every table and reloads the sample data; acts only in a demo instance | Daily at 00:30 | f-014 |
+| Demo reset: as [[[default:shared-features/shared-f-014/specification]]](C:/dev/project-library-global/shared-features/shared-f-014/specification.md) section 1.3 | Daily at 00:30 | f-014 |
 | Grace period: pauses each membership `past_due` longer than `membership_grace_days` | Daily at 04:00 | f-051 |
 | Manual-route renewals: creates each period's invoice and `membership_charges` row | Daily at 04:15 | f-051 |
 | Overdue invoices: marks each overdue invoice and sends its reminder | Daily at 04:45 | f-032 |
