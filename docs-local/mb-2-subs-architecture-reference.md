@@ -201,7 +201,7 @@ Inbox                              (every team member; unread count)
   Products                         (always)
   Orders                           (always)
   Shipments                        (box plans or posted orders in use)
-  Deals                            (always)
+  Pipeline                         (always)
   Quotes                           (always)
 ▼ Customers & Marketing
   Contacts                         (always)
