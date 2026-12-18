@@ -315,9 +315,9 @@ Each feature's tables are in the `schema.md` of its feature folder.
 - Membership business events (f-021 specification 1.3): `membership_joined`, `membership_payment_failed`, `membership_recovered`, `membership_paused`, `membership_cancel_requested`, `membership_ended`. The welcome and win-back sequences are f-019's ready-made sequences; the task on a failed payment is created by `mb-2-subs-f-051`.
 
 ### 12.6 f-031 Booking, Mybizz-Subs form
-- The one Mybizz booking engine, on `services`, `resources`, `group_sessions`, `availability_rules`, `availability_exceptions`, `bookings`, `recurring_series` and `calendar_connections`.
-- Classes are group sessions with a place limit, usually recurring; the timetable shows classes by week.
-- A member books in the customer portal. The server counts the member's bookings in the current membership period against the plan's `booking_allowance` (empty = unlimited) and one-to-one sessions against `one_to_one_allowance`; within the allowance the booking costs nothing further. Beyond it, or for a non-member, the service's price is paid by Stripe Checkout (f-032).
+- The one Mybizz booking engine ([[[default:shared-features/shared-f-031/scope]]](C:/dev/project-library-global/shared-features/shared-f-031/scope.md)), parts f-031.1 to f-031.4, on `services`, `resources`, `group_sessions`, `availability_rules`, `availability_exceptions`, `bookings` and `calendar_connections`.
+- Classes are group sessions with a place limit, usually created as a weekly series; the timetable shows classes by week.
+- A member books in the customer portal. The server counts the member's bookings in the current membership period against the plan's `booking_allowance` (empty = unlimited) and one-to-one sessions against `one_to_one_allowance`, through f-031's price rule (f-031 specification 1.10); within the allowance the booking costs nothing further. Beyond it, or for a non-member, the service's price is paid by Stripe Checkout (f-032).
 - One-to-one appointments, rooms and equipment, reminders, cancellation and the optional Google Calendar busy-time sync follow the global design of f-031.
 - Not used: meeting at the customer's location, deposits and pay-on-the-day for members; packages (f-056), orders for delivered work (f-055) and time tracking (f-057).
 
