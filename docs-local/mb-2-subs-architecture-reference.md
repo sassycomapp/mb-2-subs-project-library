@@ -312,7 +312,7 @@ Each feature's tables are in the `schema.md` of its feature folder.
 
 ### 12.5 Membership metrics and automation
 - Membership figures are written to `membership_summary` (`mb-2-subs-f-050` schema) through f-005's summary task; their cards and alert are in [[[default:shared-features/shared-f-005/specification]]](C:/dev/project-library-global/shared-features/shared-f-005/specification.md) sections 1.2 and 1.3.
-- Automation triggers (f-021): `membership_joined`, `membership_payment_failed`, `membership_recovered`, `membership_paused`, `membership_cancel_requested`, `membership_ended`. Ready-made rules: a welcome sequence on joining, a task on a failed payment, and a win-back sequence 30 days after a membership ends.
+- Membership business events (f-021 specification 1.3): `membership_joined`, `membership_payment_failed`, `membership_recovered`, `membership_paused`, `membership_cancel_requested`, `membership_ended`. The welcome and win-back sequences are f-019's ready-made sequences; the task on a failed payment is created by `mb-2-subs-f-051`.
 
 ### 12.6 f-031 Booking, Mybizz-Subs form
 - The one Mybizz booking engine, on `services`, `resources`, `group_sessions`, `availability_rules`, `availability_exceptions`, `bookings`, `recurring_series` and `calendar_connections`.
