@@ -97,7 +97,7 @@ Scheduled tasks, in addition to those every App 3 holds:
 | Grace period: pauses each membership `past_due` longer than `membership_grace_days` | Daily at 04:00 | f-051 |
 | Manual-route renewals: creates each period's invoice and `membership_charges` row | Daily at 04:15 | f-051 |
 | Overdue invoices: marks each overdue invoice and sends its reminder | Daily at 04:45 | f-032 |
-| Exchange rates: other currencies recalculated at the official rate | Daily at 05:00 | f-034 |
+| Exchange rates fetched when published; storefront prices in other currencies recalculated at the official rate | Hourly in UTC; prices once per local date | f-034 |
 | Booking reminders: email at 24 hours and 1 hour before each confirmed booking | Every 15 minutes | f-031 |
 | Email sequences and broadcasts: sends each due sequence step and scheduled broadcast | Every 15 minutes | f-019 |
 | Automation: runs each due automation rule and task reminder | Every 15 minutes | f-021 |
