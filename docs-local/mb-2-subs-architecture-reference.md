@@ -94,8 +94,9 @@ Scheduled tasks, in addition to those every App 3 holds:
 | Task | Schedule (UTC) | Feature |
 |---|---|---|
 | Demo reset: as [[[default:shared-features/shared-f-014/specification]]](C:/dev/project-library-global/shared-features/shared-f-014/specification.md) section 1.3 | Daily at 00:30 | f-014 |
-| Grace period: pauses each membership `past_due` longer than `membership_grace_days` | Daily at 04:00 | f-051 |
-| Manual-route renewals: creates each period's invoice and `membership_charges` row | Daily at 04:15 | f-051 |
+| Grace period: pauses each membership `past_due` longer than `membership_grace_days` | Hourly in UTC, once per local date | f-051 |
+| Manual-route renewals: creates each period's invoice and `membership_charges` row | Hourly in UTC, once per local date | f-051 |
+| Scheduled plan prices: moves each subscription to the plan's new Stripe price from its next renewal | Hourly in UTC, once per local date | f-051 |
 | Overdue invoices: marks each overdue invoice and sends its reminder | Daily at 04:45 | f-032 |
 | Exchange rates fetched when published; storefront prices in other currencies recalculated at the official rate | Hourly in UTC; prices once per local date | f-034 |
 | Booking reminders: email at 24 hours and 1 hour before each confirmed booking | Every 15 minutes | f-031 |
@@ -312,7 +313,7 @@ The specifications of Mybizz-Subs's own features, f-050 to f-053, are in their f
 Each feature's tables are in the `schema.md` of its feature folder.
 
 ### 12.5 Membership metrics and automation
-- Membership figures are written to `membership_summary` (`mb-2-subs-f-050` schema) through f-005's summary task; their cards and alert are in [[[default:shared-features/shared-f-005/specification]]](C:/dev/project-library-global/shared-features/shared-f-005/specification.md) sections 1.2 and 1.3.
+- Membership figures are written to `membership_summary` (`mb-2-subs-f-051` schema) through f-005's summary task; their cards and alert are in [[[default:shared-features/shared-f-005/specification]]](C:/dev/project-library-global/shared-features/shared-f-005/specification.md) sections 1.2 and 1.3.
 - Membership business events (f-021 specification 1.3): `membership_joined`, `membership_payment_failed`, `membership_recovered`, `membership_paused`, `membership_cancel_requested`, `membership_ended`. The welcome and win-back sequences are f-019's ready-made sequences; the task on a failed payment is created by `mb-2-subs-f-051`.
 
 ### 12.6 f-031 Booking, Mybizz-Subs form
