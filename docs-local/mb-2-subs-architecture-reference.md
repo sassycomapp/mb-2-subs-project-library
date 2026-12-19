@@ -1,6 +1,6 @@
 ---
 title: "mb-2-subs-architecture-reference"
-updated: "2026-12-18"
+updated: "2026-12-19"
 doc-id: "mb-a61f64ec"
 ---
 # Mybizz-Subs — Architecture Reference
@@ -99,6 +99,7 @@ Scheduled tasks, in addition to those every App 3 holds:
 | Overdue invoices: marks each overdue invoice and sends its reminder | Daily at 04:45 | f-032 |
 | Exchange rates fetched when published; storefront prices in other currencies recalculated at the official rate | Hourly in UTC; prices once per local date | f-034 |
 | Booking reminders: email at 24 hours and 1 hour before each confirmed booking | Every 15 minutes | f-031 |
+| Stock holds: `release_expired_stock_holds` releases each stock hold past its checkout's expiry | Every 5 minutes | f-039 |
 | Email sequences and broadcasts: sends each due sequence step and scheduled broadcast | Every 15 minutes | f-019 |
 | Automation: runs each due automation rule and task reminder | Every 15 minutes | f-021 |
 
