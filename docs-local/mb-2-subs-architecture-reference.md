@@ -97,7 +97,7 @@ Scheduled tasks, in addition to those every App 3 holds:
 | Grace period: pauses each membership `past_due` longer than `membership_grace_days` | Hourly in UTC, once per local date | f-051 |
 | Manual-route renewals: creates each period's invoice and `membership_charges` row | Hourly in UTC, once per local date | f-051 |
 | Scheduled plan prices: moves each subscription to the plan's new Stripe price from its next renewal | Hourly in UTC, once per local date | f-051 |
-| Overdue invoices: marks each overdue invoice and sends its reminder | Daily at 04:45 | f-032 |
+| Overdue invoices: marks each overdue invoice and sends its reminder | Hourly in UTC, once per local date | f-032 |
 | Exchange rates fetched when published; storefront prices in other currencies recalculated at the official rate | Hourly in UTC; prices once per local date | f-034 |
 | Booking reminders: email at 24 hours and 1 hour before each confirmed booking | Every 15 minutes | f-031 |
 | Stock holds: `release_expired_stock_holds` releases each stock hold past its checkout's expiry | Every 5 minutes | f-039 |
