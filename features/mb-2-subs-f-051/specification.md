@@ -55,9 +55,6 @@ Rule numbers are those of `scope.md`. Stripe calls and events follow [[[default:
 3. f-051 calls f-035 `register_sales_documents("membership_charges", fn)`, so every charge enters the reports and exports under Stripe's invoice number.
 4. f-051 calls f-036 `register_dispute_evidence("membership", fn, on_closed)`: the plan, start date, acceptances (with the renewal consent), charges, the notices sent (f-037 `consumer_rights`), cancellation terms and f-052 check-ins; `on_closed` writes the outcome as a `membership_events` row.
 5. f-051 registers `membership_payment_failed`, `membership_recovered`, `membership_paused` and `membership_cancel_requested` with f-021 `register_event` (fields `plan_id`, `kind`), each fired with occurrence `{membership_id}:{date}`.
-6. f-051 registers with f-016 `register_import_columns("f-051", [plan, next_payment_date], fn)`, which creates the manual membership of 1.4 for each imported contact naming a plan, and `register_segment_condition("membership_status", "f-051", label, fn)`; it records each membership event and charge on the contact's timeline.
-7. f-051 registers with f-012 `register_usage("last_renewal_processed", fn)`.
-8. f-051 registers with f-023 `register_voice_question` the questions on renewals, overdue members and today's classes, and with `register_briefing_line` the lines for renewals and today's classes (f-023 1.4, 1.7).
 6. Within My Membership (f-050's portal section, f-025) f-051 provides Payment method, Cancel, Withdraw cancellation and the charges list.
 7. f-051 writes `membership_summary` through f-005's summary task.
 

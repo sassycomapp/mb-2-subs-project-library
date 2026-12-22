@@ -88,15 +88,13 @@ The Mybizz nomenclature applies (`spec-nomenclature.md`).
 
 ### 6.1 Global features used
 
-Mybizz-Subs uses the shared features and parts the feature register gives it (f-001 to f-049). What each does is described only in its feature folder. Those that take a particular form in Mybizz-Subs:
+Mybizz-Subs uses the shared features and parts the feature register gives it (f-001 to f-049), with booking (f-031) in the form below and shipping (f-042) for subscription boxes and posted orders.
 
-| Feature | Described in |
-|---|---|
-| f-018 Email | [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md) |
-| f-031 Booking and scheduling | [[[default:shared-features/shared-f-031/scope]]](C:/dev/project-library-global/shared-features/shared-f-031/scope.md) and [[[mb-2-subs-project-library:features/mb-2-subs-f-050/scope]]](C:/dev/dev-mb-2-subs/mb-2-subs-project-library/features/mb-2-subs-f-050/scope.md) |
-| f-043 to f-049 Front desk | [[[default:shared-features/shared-f-043/scope]]](C:/dev/project-library-global/shared-features/shared-f-043/scope.md), [[[default:shared-features/shared-f-044/scope]]](C:/dev/project-library-global/shared-features/shared-f-044/scope.md), [[[default:shared-features/shared-f-045/scope]]](C:/dev/project-library-global/shared-features/shared-f-045/scope.md), [[[default:shared-features/shared-f-046/scope]]](C:/dev/project-library-global/shared-features/shared-f-046/scope.md), [[[default:shared-features/shared-f-047/scope]]](C:/dev/project-library-global/shared-features/shared-f-047/scope.md), [[[default:shared-features/shared-f-048/scope]]](C:/dev/project-library-global/shared-features/shared-f-048/scope.md), [[[default:shared-features/shared-f-049/scope]]](C:/dev/project-library-global/shared-features/shared-f-049/scope.md) |
-| f-038 to f-041 Selling module | [[[default:shared-features/shared-f-038/scope]]](C:/dev/project-library-global/shared-features/shared-f-038/scope.md), [[[default:shared-features/shared-f-039/scope]]](C:/dev/project-library-global/shared-features/shared-f-039/scope.md), [[[default:shared-features/shared-f-040/scope]]](C:/dev/project-library-global/shared-features/shared-f-040/scope.md), [[[default:shared-features/shared-f-041/scope]]](C:/dev/project-library-global/shared-features/shared-f-041/scope.md) |
-| f-042 Shipping | [[[default:shared-features/shared-f-042/scope]]](C:/dev/project-library-global/shared-features/shared-f-042/scope.md) and [[[mb-2-subs-project-library:features/mb-2-subs-f-051/scope]]](C:/dev/dev-mb-2-subs/mb-2-subs-project-library/features/mb-2-subs-f-051/scope.md) |
+- **f-031 Booking and scheduling:** classes and group sessions with a set number of places, booked by members in the customer portal; a plan may include a number of bookings per period or unlimited bookings; one-to-one appointments for personal training or coaching, from the global booking engine (f-031).
+- **f-018 Email:** forwarding, where the client keeps its existing mailbox and forwards enquiries to a unique inbound address, or domain mailboxes with the team inbox, as the client chooses.
+- **f-043 to f-049 Front desk:** knowledge and saved replies, webchat with voice, WhatsApp, SMS, enquiry handling with drafted replies, and approval modes with the action queue, on Mybizz's AI keys (f-022.1).
+- **f-038 to f-041 Selling module:** a retail shelf (drinks, kit, merchandise) and digital downloads, sold online for collection or at the counter, on one order or invoice with a membership.
+- **f-042 Shipping:** each renewal of a subscription box plan creates the box's order for the period, taking its products from stock; the team packs it, buys the label through the client's own Easyship account, and the subscriber receives the tracking link. Selling-module orders can be posted the same way. Delivery is charged at sign-up or checkout by the delivery options of f-042.2; return labels (f-042.3) are not used.
 
 ### 6.2 Mybizz-Subs's own features
 

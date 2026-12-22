@@ -28,7 +28,7 @@ The plans a membership business sells: what each costs, how often it is paid, wh
 
 ## Limits
 
-- At most 50 plans on sale. No plans shared between businesses. Members' bookings are not held at the customer's location and are offered no deposit or pay-on-the-day. Payment, renewal, pause and cancellation are f-051's; access and check-in are f-052's.
+- At most 50 plans on sale. No plans shared between businesses. Payment, renewal, pause and cancellation are f-051's; access and check-in are f-052's.
 
 ## Depends on
 

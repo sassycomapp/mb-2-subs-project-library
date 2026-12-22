@@ -29,4 +29,3 @@ Rule numbers are those of `scope.md`; groups are those of [[[default:test-suite/
 | f-050-AT-18 | A Staff member | Try to save a plan | Refused | 8 | SC |
 | f-050-AT-19 | Sample plans and members outside demo mode | Read the active-members usage figure | No sample member counted | 1 | DM |
 | f-050-AT-20 | A member joins and later ends | Both transitions | `membership_joined` and `membership_ended` fired once each | 2 | IN |
-| f-050-AT-21 | The Join page and a member's customer portal | Read both before and after joining | Each says how to cancel | 7 | LG |
