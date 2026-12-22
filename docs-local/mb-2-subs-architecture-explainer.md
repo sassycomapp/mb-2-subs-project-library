@@ -1,6 +1,6 @@
 ---
 title: "mb-2-subs-architecture-explainer"
-updated: "2026-12-16"
+updated: "2026-12-22"
 doc-id: "mb-76427b4a"
 ---
 # Mybizz-Subs — Architecture Explainer
@@ -44,11 +44,7 @@ Mybizz-Subs is its own application. Every feature it shares with other Mybizz ap
 
 ## 4. How a Member Joins and Pays
 
-1. A visitor opens the client's pricing page and presses Join on a plan.
-2. The visitor ticks the box accepting the client's Terms and Privacy Policy.
-3. Stripe Checkout opens, on the client's own Stripe account. The visitor pays by card, or sets up a Direct Debit where the plan allows it.
-4. Stripe tells the client's copy that the payment succeeded. The copy creates the member, starts the membership, records the charge in the books, and emails the member a link to set a password for the members' area.
-5. At every renewal Stripe charges the member by itself, issues the invoice with the tax worked out, and tells the copy again. The copy records the charge and renews the membership.
+A visitor joins a plan on the client's own website and pays on Stripe Checkout; Stripe then charges each renewal and the client's copy records it. Described in [[[mb-2-subs-project-library:features/mb-2-subs-f-050/scope]]](C:/dev/dev-mb-2-subs/mb-2-subs-project-library/features/mb-2-subs-f-050/scope.md) and [[[mb-2-subs-project-library:features/mb-2-subs-f-051/scope]]](C:/dev/dev-mb-2-subs/mb-2-subs-project-library/features/mb-2-subs-f-051/scope.md).
 
 **Why Stripe Billing:** Stripe already does recurring charges, retries, card updates and tax correctly. Mybizz-Subs records what Stripe does instead of doing it again. The money goes straight to the client; Mybizz never holds it and takes no share of it.
 
@@ -56,9 +52,7 @@ Mybizz-Subs is its own application. Every feature it shares with other Mybizz ap
 
 ## 5. When a Payment Fails
 
-- Stripe tells the copy the payment failed. The membership is marked overdue, the member receives a link to update the card, and the team gets a task to follow up.
-- Stripe tries the payment again on its own schedule. If a retry succeeds, the membership is back in good standing and the recovery is counted.
-- If the member is still unpaid after the client's grace period, the membership is paused, and the member's access pauses with it.
+Described in [[[mb-2-subs-project-library:features/mb-2-subs-f-051/scope]]](C:/dev/dev-mb-2-subs/mb-2-subs-project-library/features/mb-2-subs-f-051/scope.md).
 
 **Why:** a failed card is the most common reason a membership business loses money without noticing. Mybizz-Subs makes every failure visible at once and recovers as many as possible automatically.
 
@@ -66,15 +60,13 @@ Mybizz-Subs is its own application. Every feature it shares with other Mybizz ap
 
 ## 6. Members Who Pay by Bank Transfer or Cash
 
-Some clubs and services are paid by bank transfer or in cash. For these members the copy itself issues an invoice at each renewal, with the client's payment terms, and a team member records the payment when it arrives. Everything else about the membership works the same way.
+Described in [[[mb-2-subs-project-library:features/mb-2-subs-f-051/scope]]](C:/dev/dev-mb-2-subs/mb-2-subs-project-library/features/mb-2-subs-f-051/scope.md).
 
 ---
 
 ## 7. What a Member Can Reach
 
-- One check on the server decides every access: does this person have a membership in good standing on a plan that includes this item? The answer is worked out fresh every time.
-- Members-only pages, posts, videos, downloads and courses each name the plans that include the item. A visitor who is not a member sees what the item is and which plans would unlock it.
-- A member's membership card in the customer portal carries a QR code. At the door, a team member scans it with the tablet's or phone's camera, sees the member's status, and records the visit.
+Members-only content, courses, the membership card and check-in are described in [[[mb-2-subs-project-library:features/mb-2-subs-f-052/scope]]](C:/dev/dev-mb-2-subs/mb-2-subs-project-library/features/mb-2-subs-f-052/scope.md).
 
 **Why:** access always follows the membership's status, never a setting someone has to remember to change. When a membership pauses or ends, access stops by itself.
 
@@ -82,7 +74,7 @@ Some clubs and services are paid by bank transfer or in cash. For these members 
 
 ## 8. Cancelling
 
-A member who joined online cancels online, in the customer portal, at any time. The cancellation takes effect after the plan's notice period, never longer than the member's country allows. The member can withdraw the cancellation before the end date.
+Described in [[[mb-2-subs-project-library:features/mb-2-subs-f-051/scope]]](C:/dev/dev-mb-2-subs/mb-2-subs-project-library/features/mb-2-subs-f-051/scope.md).
 
 **Why:** consumer law in the UK, the EU and North America requires cancelling to be as easy as joining. Building it in protects the client.
 
@@ -90,9 +82,7 @@ A member who joined online cancels online, in the customer portal, at any time. 
 
 ## 9. Subscription Boxes
 
-- A box plan says which of the client's products go into each period's box.
-- When a box member's renewal is paid, the copy creates that period's box order and sets the products aside from stock.
-- The team packs the box, buys the postage label through the client's own Easyship account, and prints it. The member receives the tracking link by email and can follow the parcel in the customer portal.
+Described in [[[mb-2-subs-project-library:features/mb-2-subs-f-051/scope]]](C:/dev/dev-mb-2-subs/mb-2-subs-project-library/features/mb-2-subs-f-051/scope.md) and [[[default:shared-features/shared-f-042/scope]]](C:/dev/project-library-global/shared-features/shared-f-042/scope.md).
 
 **Why Easyship:** one connection reaches many couriers with live rates and automatic tracking, and the client keeps its own account and its own postage rates.
 
@@ -100,15 +90,13 @@ A member who joined online cancels online, in the customer portal, at any time. 
 
 ## 10. Classes and Bookings
 
-Classes are sessions with a set number of places, shown on the timetable. A member books in the customer portal. The plan says how many bookings a period includes, or that bookings are unlimited; a booking beyond the allowance, or by a non-member, is paid like any other sale. One-to-one appointments, such as personal training, use the global booking engine (f-031).
+Described in [[[default:shared-features/shared-f-031/scope]]](C:/dev/project-library-global/shared-features/shared-f-031/scope.md) and [[[mb-2-subs-project-library:features/mb-2-subs-f-050/scope]]](C:/dev/dev-mb-2-subs/mb-2-subs-project-library/features/mb-2-subs-f-050/scope.md).
 
 ---
 
 ## 11. The Client's Data and Money
 
-- The client's members, payments and history live in the client's own database. Backups, history and email go to the client's own Cloudflare storage: 7 daily and 4 weekly backups.
-- Payments run on the client's own Stripe account; shipping on the client's own Easyship account. Mybizz never holds the client's money or card details.
-- When a client leaves, a final backup and a full export go to the client's own storage, and the client keeps all of its data. Its Stripe subscriptions stay in its own Stripe account.
+Backups and history are described in [[[default:shared-features/shared-f-008/scope]]](C:/dev/project-library-global/shared-features/shared-f-008/scope.md); leaving in [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-071/specification]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-071/specification.md). Payments run on the client's own Stripe account and shipping on the client's own Easyship account. Mybizz never holds the client's money or card details.
 
 ---
 

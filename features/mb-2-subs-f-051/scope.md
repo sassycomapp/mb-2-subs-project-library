@@ -1,6 +1,6 @@
 ---
 title: "mb-2-subs-f-051-scope"
-updated: "2026-12-19"
+updated: "2026-12-22"
 doc-id: "mb-3077ed38"
 ---
 # mb-2-subs-f-051 — Scope
@@ -29,6 +29,9 @@ Takes and keeps a member's recurring payments on the client's own Stripe account
 7. A member paying by bank transfer or cash is billed by a Mybizz invoice each period, at the period's start; a team member records the payment.
 8. Each paid period of a box plan creates that period's box order, reserving stock at once; a box that cannot be filled raises a task.
 9. A membership is never deleted and nothing about it is overwritten: every change is a history row with its actor (Subs Hard Rule 6). Charges are kept 10 years (decision 34).
+10. The contact import (f-016) can name each contact's plan and next payment date; each such contact gets a manual membership (rule 7), billed from that date, until the member joins on Stripe.
+11. Every membership event and charge shows on the contact's timeline, and membership status is a segment condition (f-016 rule 13).
+12. A team member can ask by voice (f-023) about renewals, overdue members and today's classes, within the member's role, and hears renewals and today's classes in the briefing.
 
 ## Limits
 
@@ -36,4 +39,4 @@ Takes and keeps a member's recurring payments on the client's own Stripe account
 
 ## Depends on
 
-- f-004 settings; f-005 summary task; f-016 contacts; f-021 tasks and events; f-025 customer portal; f-026 acceptances; f-028 campaign values; f-032 invoices and refunds; f-033 tax; f-035 reports; f-036 disputes; f-037 consumer rules; f-039 stock; f-040 orders; f-042 shipping; f-050 plans; f-052 access.
+- f-003 the onboarding import; f-023 voice; f-004 settings; f-005 summary task; f-016 contacts, import, timeline and segments; f-021 tasks and events; f-025 customer portal; f-026 acceptances; f-028 campaign values; f-032 invoices and refunds; f-033 tax; f-035 reports; f-036 disputes; f-037 consumer rules; f-039 stock; f-040 orders; f-042 shipping; f-050 plans; f-052 access.

@@ -1,6 +1,6 @@
 ---
 title: "mb-2-subs-f-051-tests"
-updated: "2026-12-19"
+updated: "2026-12-22"
 doc-id: "mb-c999d593"
 ---
 # mb-2-subs-f-051 — Acceptance tests
@@ -35,3 +35,6 @@ Rule numbers are those of `scope.md`; groups are those of [[[default:test-suite/
 | f-051-AT-24 | A team member | Try to delete a membership | No delete exists; ending writes `ended` and keeps every row | 9 | DM |
 | f-051-AT-26 | An Auckland client; a price change dated 1 March; a subscription renewing 28 February local time | Run `apply_scheduled_prices` every hour of 28 February UTC and local | The 28 February renewal is charged at the old price; the new Price applies from the next renewal | 6 | BR |
 | f-051-AT-25 | Another customer's membership id | Call `request_cancellation` | Refused | 5 | SC |
+| f-051-AT-27 | An import file naming a plan and next payment date for three contacts | Import, then advance to that date | Each has a manual membership, billed by invoice on the date and not before | 10 | IN |
+| f-051-AT-28 | A paused membership with one charge | Open the contact's timeline; build a segment on membership status paused | The charge and the pause are listed; the contact is in the segment | 11 | IN |
+| f-051-AT-29 | A renewal and a class today | Ask by voice about each and play the briefing as Owner | Both are answered and both are in the briefing | 12 | IN |

@@ -1,6 +1,6 @@
 ---
 title: "mb-2-subs-architecture-reference"
-updated: "2026-12-19"
+updated: "2026-12-22"
 doc-id: "mb-a61f64ec"
 ---
 # Mybizz-Subs — Architecture Reference
@@ -89,10 +89,9 @@ The method is [[[default:specifications-global/spec-client-app-and-deploy]]](C:/
 | Python packages | `pyotp` (the Vault code), `reportlab` (invoices and quotes) |
 | Container and address | `[client-name]-subs` at the client's own domain |
 
-Scheduled tasks, in addition to those every App 3 holds:
+Scheduled tasks: those every App 3 holds and those each feature's `specification.md` names.
 
-| Task | Schedule (UTC) | Feature |
-|---|---|---|
+---|---|---|
 | Demo reset: as [[[default:shared-features/shared-f-014/specification]]](C:/dev/project-library-global/shared-features/shared-f-014/specification.md) section 1.3 | Daily at 00:30 | f-014 |
 | Grace period: pauses each membership `past_due` longer than `membership_grace_days` | Hourly in UTC, once per local date | f-051 |
 | Manual-route renewals: creates each period's invoice and `membership_charges` row | Hourly in UTC, once per local date | f-051 |
@@ -117,18 +116,14 @@ Scheduled tasks, in addition to those every App 3 holds:
 
 ## 4. Hosting and Capacity (f-011)
 
-- Hosting, capacity, resizing, fair use and the Enterprise plan: [[[default:shared-features/shared-f-011/scope]]](C:/dev/project-library-global/shared-features/shared-f-011/scope.md). Each instance also reports its active member count and its last renewal processed.
+- Hosting, capacity, resizing, fair use and the Enterprise plan: [[[default:shared-features/shared-f-011/scope]]](C:/dev/project-library-global/shared-features/shared-f-011/scope.md).
 - Heavy jobs run as background tasks: imports, exports, backups, AI generation, briefings, campaign sending, inbound email processing, renewal box orders and manual-route renewal invoices.
 
 ---
 
 ## 5. Provisioning and Registration (f-003, f-012)
 
-1. The client registers on mybizz.live and pays through Paddle checkout. Mgmt creates the client record and the client reference number. As part of registration, the client opens a free Cloudflare account in the client's own name, switches R2 on, adds the client's domain to Cloudflare DNS, and invites Mybizz's Cloudflare user as a member with the roles Cloudflare R2 Admin and DNS.
-2. Mgmt's New client action creates the client's database and database user, the instance's `encryption_key`, Bearer token and container `[client-name]-subs` from the current release image; the App Server builds the client's tables.
-3. Mgmt accepts the client's Cloudflare invitation, creates the client's R2 bucket and a token for that bucket only, creates the client's Amazon SES tenant, domain identity, receipt rule and scoped AWS keys, and writes every key into the client's settings file as platform credentials (f-002).
-4. The client completes the onboarding wizard (f-003); when the wizard finishes, the instance loads the sample business of the client's trade (section 14). Its payment gateway step stores the client's Stripe restricted key, with the Mybizz-Subs permissions of [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md) (products and prices, subscriptions, invoices, customer portal), and registers the subscription and invoice webhooks. Its domain step has Mgmt write the client's DNS records.
-5. The client's Easyship API token is entered in Settings when the client first sells a box plan or posts an order (f-042); it is held in the Vault.
+Registration, provisioning and onboarding are designed in [[[default:shared-features/shared-f-003/scope]]](C:/dev/project-library-global/shared-features/shared-f-003/scope.md) and [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-071/specification]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-071/specification.md); the client's Stripe key in [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md) and the Easyship connection in [[[default:shared-features/shared-f-042/scope]]](C:/dev/project-library-global/shared-features/shared-f-042/scope.md).
 
 Procedure detail: [[[default:specifications-global/spec-client-activation-runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md).
 
@@ -254,55 +249,12 @@ Account                            (always)
 
 - The startup form is `auth.LoginForm`. Its `__init__` checks authentication and routes before `init_components()`: a team member → `DashboardForm` in AdminLayout; a customer → the customer portal in CustomerLayout; not signed in → the sign-in form. `open_form()` in `__init__` is always followed by `return`.
 - Anvil Users service: f-001 ([[[default:shared-features/shared-f-001/specification]]](C:/dev/project-library-global/shared-features/shared-f-001/specification.md)).
-- A visitor who joins a plan receives an emailed link to set the portal password (f-001).
 
 ---
 
 ## 11. Global Features
 
-Every global feature is built to its one design in `project-library-global`, in the parts the feature register gives Mybizz-Subs. The table states the Mybizz-Subs form of each; "As designed" means the global design with no variation.
-
-| No. | Feature | Mybizz-Subs form |
-|---|---|---|
-| f-001 | Accounts, roles and sign-in | As designed. |
-| f-002 | The Vault | As designed; also holds the Easyship API token. |
-| f-003 | Registration, onboarding and setup wizard | As designed; the contact import also maps existing members to a plan, created as memberships on the `manual` route until each member joins on Stripe. |
-| f-004 | Settings hub and business profile | As designed; the `mb-2-subs` tabs, including Memberships and Shipping, are in [[[default:shared-features/shared-f-004/specification]]](C:/dev/project-library-global/shared-features/shared-f-004/specification.md) section 1.2. |
-| f-005 | Dashboard and analytics | As designed, with the membership metrics of section 12.5. |
-| f-006 | Ease of use, help and language | As designed. |
-| f-007 | Help, support tickets and feedback | As designed. |
-| f-008 | Data, backups and history | As designed; Stripe Billing and Easyship webhook payloads are written to R2 like every other. |
-| f-009 | Security and compliance | As designed. |
-| f-010 | Design system | As designed. |
-| f-011 | Hosting | Section 4. |
-| f-012 | Mybizz management app | Section 1 (Mgmt) and section 5. |
-| f-013 | Plan, billing and referrals | As designed. |
-| f-014 | Demo and trial | As designed, with Mybizz-Subs sample data; joining a plan runs on Stripe Billing in Stripe's test mode. |
-| f-015 | Sample data | Section 14. |
-| f-016 | CRM | As designed; the timeline also shows membership events, charges and check-ins. Members are contacts with status Customer. |
-| f-017 | Sales pipeline, companies and quotes | As designed. |
-| f-018 | Email | As designed (domain mailboxes and team inbox). |
-| f-019 | Marketing email | As designed; membership status is a segment condition. |
-| f-020 | Lead capture | As designed; the funnel's last step is a plan's Join page. |
-| f-021 | Tasks and automation | As designed; membership events are triggers (section 12.5). |
-| f-022 | AI layer and assists | As designed: Mybizz's keys through Mgmt. The service-description assist writes plan and product descriptions; the sentiment and booking-insight assists read members and classes. |
-| f-023 | WhatsUp voice | As designed; Mybizz-Subs registers voice questions and briefing lines for renewals, overdue members and today's classes (f-023 specification 1.4, 1.7). |
-| f-024 | Reviews and testimonials | As designed; Mybizz-Subs registers its review triggers, a completed class and 30 days after a membership starts (f-024 specification 1.1 step 1). |
-| f-025 | Customer portal | As designed; Mybizz-Subs's own sections are those of section 9 (CustomerLayout navigation). |
-| f-026 | Clause Builder | As designed; joining a plan is an acceptance point. |
-| f-027 | Public website | As designed, with the layouts of f-053. |
-| f-028 | Landing pages | As designed; a landing page may carry a plan's Join button. |
-| f-029 | Visual and media presentation | As designed. |
-| f-030 | Blog and content | As designed; a post may be members-only (f-052). |
-| f-031 | Booking and scheduling | The reduced form of section 12.6. |
-| f-032 | Invoicing and payments | As designed, for every sale except a `stripe`-route membership charge, which Stripe Billing invoices (section 12.2). |
-| f-033 | Tax by Stripe Tax Basic | As designed; Stripe Billing calculates the tax of each membership charge with automatic tax. |
-| f-034 | System and display currencies | As designed; each plan's Stripe price is in the system currency and carries a currency option for each other currency the website charges in. |
-| f-035 | Built-in accounts | As designed; membership charges enter the books under Stripe's invoice number. |
-| f-036 | Stripe disputes | As designed. |
-| f-037 | Consumer protection rule sets | As designed; a plan's notice period and minimum term are checked against the member's country's rule set at joining. |
-| f-038 to f-041 | Selling module | As designed; a plan's `product_discount_percent` applies to a member's product orders. |
-| f-042 | Shipping by Easyship | As designed, for box orders and posted product orders (section 12.7). |
+Every global feature is built to its one design in `project-library-global`, in the parts the feature register gives Mybizz-Subs. Mybizz-Subs's own behaviour within a global feature is in the global feature's folder or in the folders of f-050 to f-053.
 
 ---
 
@@ -311,23 +263,6 @@ Every global feature is built to its one design in `project-library-global`, in 
 The specifications of Mybizz-Subs's own features, f-050 to f-053, are in their feature folders, `features/mb-2-subs-f-nnn/specification.md`.
 
 Each feature's tables are in the `schema.md` of its feature folder.
-
-### 12.5 Membership metrics and automation
-- Membership figures are written to `membership_summary` (`mb-2-subs-f-051` schema) through f-005's summary task; their cards and alert are in [[[default:shared-features/shared-f-005/specification]]](C:/dev/project-library-global/shared-features/shared-f-005/specification.md) sections 1.2 and 1.3.
-- Membership business events (f-021 specification 1.3): `membership_joined`, `membership_payment_failed`, `membership_recovered`, `membership_paused`, `membership_cancel_requested`, `membership_ended`. The welcome and win-back sequences are f-019's ready-made sequences; the task on a failed payment is created by `mb-2-subs-f-051`.
-
-### 12.6 f-031 Booking, Mybizz-Subs form
-- The one Mybizz booking engine ([[[default:shared-features/shared-f-031/scope]]](C:/dev/project-library-global/shared-features/shared-f-031/scope.md)), parts f-031.1 to f-031.4, on `services`, `resources`, `group_sessions`, `availability_rules`, `availability_exceptions`, `bookings` and `calendar_connections`.
-- Classes are group sessions with a place limit, usually created as a weekly series; the timetable shows classes by week.
-- A member books in the customer portal. The server counts the member's bookings in the current membership period against the plan's `booking_allowance` (empty = unlimited) and one-to-one sessions against `one_to_one_allowance`, through f-031's price rule (f-031 specification 1.10); within the allowance the booking costs nothing further. Beyond it, or for a non-member, the service's price is paid by Stripe Checkout (f-032).
-- One-to-one appointments, rooms and equipment, reminders, cancellation and the optional Google Calendar busy-time sync follow the global design of f-031.
-- Not used: meeting at the customer's location, deposits and pay-on-the-day for members; packages (f-056), orders for delivered work (f-055) and time tracking (f-057).
-
-### 12.7 f-042 Shipping for subscription boxes
-- For each `box` membership paid for a period (on `invoice.paid`, or on the manual-route payment), a background task creates a `sales_orders` row with channel `online`, payment status `paid`, the period's `box_contents` as order items at no further charge, and the membership's `delivery_address`, and links it from the period's `membership_charges.order_id`; that link is what marks the order as a box order. Stock is reserved at once (f-039).
-- The team packs the order, buys the label through Easyship from the order and prints it; Easyship's tracking webhooks update the shipment; the member receives the tracking link by email and sees the parcel in My Orders.
-- A box whose stock is short raises a task and holds the order until stock arrives.
-- Product orders a member places for delivery are shipped the same way, with the courier rate charged at Checkout.
 
 ---
 
