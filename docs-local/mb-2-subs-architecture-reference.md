@@ -285,7 +285,7 @@ Every global feature is built to its one design in `project-library-global`, in 
 | f-019 | Marketing email | As designed; membership status is a segment condition. |
 | f-020 | Lead capture | As designed; the funnel's last step is a plan's Join page. |
 | f-021 | Tasks and automation | As designed; membership events are triggers (section 12.5). |
-| f-022 | AI layer and assists | As designed: Mybizz's keys through Mgmt. The service-description assist writes plan and product descriptions; the sentiment and booking-insight assists read members and classes. |
+| f-022 | AI layer and assists | As designed: Mybizz's keys through Mgmt. The service-description assist writes plan descriptions and the product-description assist writes product descriptions; the sentiment and booking-insight assists read members and classes. |
 | f-023 | WhatsUp voice | As designed; Mybizz-Subs registers voice questions and briefing lines for renewals, overdue members and today's classes (f-023 specification 1.4, 1.7). |
 | f-024 | Reviews and testimonials | As designed; Mybizz-Subs registers its review triggers, a completed class and 30 days after a membership starts (f-024 specification 1.1 step 1). |
 | f-025 | Customer portal | As designed; Mybizz-Subs's own sections are those of section 9 (CustomerLayout navigation). |
