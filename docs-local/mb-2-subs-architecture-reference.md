@@ -1,6 +1,6 @@
 ---
 title: "mb-2-subs-architecture-reference"
-updated: "2026-12-22"
+updated: "2026-12-23"
 doc-id: "mb-a61f64ec"
 ---
 # Mybizz-Subs — Architecture Reference
@@ -9,12 +9,12 @@ doc-id: "mb-a61f64ec"
 
 This document is the build standard for the architecture of Mybizz-Subs. Agents build from this document. Where `mb-2-subs-concept.md` or `mb-2-subs-architecture-explainer.md` differs from this document on a technical fact, this document is correct. Where this document differs from `mb-2-subs-concept.md` on intent (what the product does, for whom, under which rules), the concept is correct and this document is corrected.
 
-Every feature carries the number it has in the suite feature register, `project-library-global/project-suite-scope/mybizz-feature-register.md`. Detail that has its own home is linked, not repeated:
+Every feature carries the number it has in the suite feature register, `project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md`. Detail that has its own home is linked, not repeated:
 
 | Subject | Home |
 |---|---|
-| Suite rules, build method, common design rules | [[[default:project-suite-scope/mybizz-suite-design]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-design.md) |
-| Which global features Mybizz-Subs uses, and in what form | [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md) |
+| Suite rules, build method, common design rules | [[[default:docs-platform/project-suite-scope/mybizz-suite-design]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-design.md) |
+| Which global features Mybizz-Subs uses, and in what form | [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md) |
 | Data tables and fields | [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md) (the suite rules); each table is in its feature's `schema.md` |
 | Stripe, Stripe Billing and Stripe Tax | [[[default:docs-platform/stripe-reference]]](C:/dev/project-library-global/docs-platform/stripe-reference.md), [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md) |
 | Roles and access | [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) |

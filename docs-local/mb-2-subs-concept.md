@@ -1,6 +1,6 @@
 ---
 title: "mb-2-subs-concept"
-updated: "2026-12-22"
+updated: "2026-12-23"
 doc-id: "mb-9c100f5e"
 ---
 # Mybizz-Subs — Concept
@@ -19,7 +19,7 @@ Feature numbers (`f-nnn`), and which features Mybizz-Subs uses, are in `mybizz-f
 
 ## 1. What Mybizz-Subs Is
 
-Mybizz-Subs is a complete online business platform for businesses whose income is recurring memberships and subscriptions, sold as a subscription. Mybizz-Subs is one of the four Mybizz applications (Mybizz-FDA, Mybizz-Subs, Mybizz-CS and Mybizz-Ecom), with the slug `mb-2-subs`. Each application is separate and shares nothing with another at runtime; features common to several applications are designed once ([[[default:project-suite-scope/mybizz-suite-design]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-design.md) section 2).
+Mybizz-Subs is a complete online business platform for businesses whose income is recurring memberships and subscriptions, sold as a subscription. Mybizz-Subs is one of the four Mybizz applications (Mybizz-FDA, Mybizz-Subs, Mybizz-CS and Mybizz-Ecom), with the slug `mb-2-subs`. Each application is separate and shares nothing with another at runtime; features common to several applications are designed once ([[[default:docs-platform/project-suite-scope/mybizz-suite-design]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-design.md) section 2).
 
 Mybizz-Subs is built from two parts:
 
