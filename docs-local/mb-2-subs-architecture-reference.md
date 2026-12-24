@@ -103,6 +103,21 @@ Scheduled tasks, in addition to those every App 3 holds:
 | Stock holds: `release_expired_stock_holds` releases each stock hold past its checkout's expiry | Every 5 minutes | f-039 |
 | Email sequences and broadcasts: sends each due sequence step and scheduled broadcast | Every 15 minutes | f-019 |
 | Automation: runs each due automation rule and task reminder | Every 15 minutes | f-021 |
+| Unpaid holds: `release_expired_holds` cancels each booking whose payment hold has expired | Every 5 minutes | f-031 |
+| Calendar watches: `renew_calendar_watches` renews each team member's Google Calendar watch | Daily | f-031 |
+| Quote expiry: `expire_quotes` | Hourly | f-017 |
+| Review requests: `send_review_requests` | Hourly | f-024 |
+| Blog: `publish_scheduled_posts` | Every 15 minutes | f-030 |
+| Stripe status: `refresh_stripe_status` | Daily | f-032 |
+| Stripe events: `retry_stripe_events` | Every 5 minutes | f-032 |
+| Tax: `refresh_tax_display` (once per local date) and `refresh_tax_numbers` | Hourly | f-033 |
+| Disputes: `remind_disputes` | Hourly | f-036 |
+| Subscription notices: `send_subscription_notices` | Hourly | f-037 |
+| Downloads: `release_downloads` | Hourly | f-041 |
+| Shipment tracking: `check_tracking` | Daily at 05:30 | f-042 |
+| Courier events: `retry_easyship_events` | Every 5 minutes | f-042 |
+| Lead follow-up: `run_followups` | Hourly | f-021 |
+| Device check: `check_sms_device` | Every 15 minutes | f-047 |
 
 ---
 
