@@ -16,12 +16,12 @@ Rule numbers are those of `scope.md`. Stripe calls and events follow [[[default:
    - finds or creates the contact (f-016 `find_or_create_contact`, `source` `membership`, with the `utm_*` values the page carried, f-028 1.3 step 1);
    - creates a `pending` membership with `membership_number` from `config.membership_sequence` (`MB-{year}-{sequence}`);
    - records both f-050 acceptances, the Terms and Privacy box and the renewal consent, with f-026 `record_acceptance` (refused `acceptance_needed` without them).
-2. It then creates the Checkout Session in `subscription` mode: automatic tax; the plan's Price (with its `currency_options`) in the member's currency (f-034 `customer_currency`); the joining fee as a one-time line; `trial_end` for a free first period; the payment methods card and, where `direct_debit_allowed`, `bacs_debit`, `sepa_debit`, `us_bank_account` or `acss_debit` for the client's country; `metadata.membership_id`.
+2. It then creates the Checkout Session in `subscription` mode: automatic tax; the plan's Price (with its `currency_options`) in the member's currency (f-034 `customer_currency`); the joining fee as a one-time line; `trial_end` for a free first period; the payment methods card and, where `direct_debit_allowed`, `bacs_debit`, `sepa_debit`, `us_bank_account` or `acss_debit` for the client's country; `metadata.membership_id` and `metadata.browser_language`.
 3. A reduced first period is applied after Checkout by a Subscription Schedule created from the subscription: the reduced Price for `intro_periods` iterations, then the plan's Price.
 4. `checkout.session.completed`:
    - card, `payment_status` `paid`: the membership becomes `active`;
    - Direct Debit, payment still clearing: with `config.membership_dd_access` `at_once` (default) the membership becomes `active` with `first_payment_clearing` true; with `on_clearing` it stays `pending`, and the member is told access starts when the payment clears;
-   - in every case `stripe_customer_id`, `stripe_subscription_id`, the period dates and `minimum_term_ends_on` are stored, a `joined` event row written, and the member emailed the link to set a password for the customer portal (f-025).
+   - in every case `stripe_customer_id`, `stripe_subscription_id`, the period dates and `minimum_term_ends_on` are stored, a `joined` event row written, and a member with no Customer account is given one with f-001 `create_customer_account(contact_id, browser_language)`, which emails the link to set a password for the customer portal (f-025).
 5. `checkout.session.async_payment_succeeded` clears `first_payment_clearing` or makes a `pending` membership `active`. `checkout.session.async_payment_failed` makes the membership `past_due` and runs 1.2 step 3.
 6. The first time a membership becomes `active`, `membership_joined` is fired (f-021 `fire_event`, occurrence `{membership_id}:{date}`).
 
