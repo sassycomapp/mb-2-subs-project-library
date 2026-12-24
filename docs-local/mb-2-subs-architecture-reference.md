@@ -1,6 +1,6 @@
 ---
 title: "mb-2-subs-architecture-reference"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-a61f64ec"
 ---
 # Mybizz-Subs — Architecture Reference
@@ -215,8 +215,8 @@ Inbox                              (every team member; unread count)
   Automations                      (marketing_enabled)
   Reviews                          (always)
 ▼ Content & Website
-  Member content                   (always)
-  Courses                          (always)
+  Member content                   (always; Owner, Manager)
+  Courses                          (always; Owner, Manager)
   Blog                             (blog_enabled)
   Pages                            (always)
   Landing Pages                    (always)

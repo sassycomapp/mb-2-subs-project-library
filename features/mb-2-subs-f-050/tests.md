@@ -1,6 +1,6 @@
 ---
 title: "mb-2-subs-f-050-tests"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-ba2a8a5d"
 ---
 # mb-2-subs-f-050 — Acceptance tests
@@ -23,7 +23,7 @@ Rule numbers are those of `scope.md`; groups are those of [[[default:test-suite/
 | f-050-AT-12 | A price change 35 days ahead | Reach the date | Notices sent 30 to 14 days before; new joiners pay the new price from the date | 4 | LG |
 | f-050-AT-13 | A plan with a 12-month minimum term and no exit | Save it | `zones_not_allowed` lists the zones that require an exit | 5 | BR |
 | f-050-AT-14 | That plan; a visitor in a listed zone | Open its Join page | "Not available in your country"; no Join button | 5 | SC |
-| f-050-AT-15 | A visitor in France; a business in GBP | Open a Join page | Price in EUR with tax as displayed, reminders, notice, cancellation right, in French | 6 | IN |
+| f-050-AT-15 | A visitor in France; a business in GBP | Open a Join page | Price in EUR with tax as displayed, reminders, notice, cancellation right, in the business language | 6 | IN |
 | f-050-AT-16 | The Join form | Press Join without the renewal box ticked | Refused; nothing recorded | 6 | SC |
 | f-050-AT-17 | Both boxes ticked | Join | Both acceptances recorded in the joining transaction | 6 | DM |
 | f-050-AT-18 | A Staff member | Try to save a plan | Refused | 8 | SC |

@@ -1,6 +1,6 @@
 ---
 title: "mb-2-subs-f-053-tests"
-updated: "2026-12-19"
+updated: "2026-12-24"
 doc-id: "mb-378de318"
 ---
 # mb-2-subs-f-053 — Acceptance tests
@@ -21,5 +21,5 @@ Rule numbers are those of `scope.md`; groups are those of [[[default:test-suite/
 | f-053-AT-10 | `/timetable` | Filter by one class and move a week on | Only that class; the next week shown | 5 | LG |
 | f-053-AT-11 | `/timetable` open; a place booked elsewhere | Wait 60 seconds | Places left updated | 5 | IN |
 | f-053-AT-12 | A request for 10 weeks | Call `get_timetable` | `invalid_range` | 5 | SC |
-| f-053-AT-13 | Visitor language French | View the homepage defaults | Default texts in French | 1 | IN |
+| f-053-AT-13 | Business language French | View the homepage defaults | Default texts in French | 1 | IN |
 | f-053-AT-14 | A Staff member | Call `set_homepage_layout` | Refused | 2 | SC |

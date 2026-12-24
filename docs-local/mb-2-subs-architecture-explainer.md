@@ -1,6 +1,6 @@
 ---
 title: "mb-2-subs-architecture-explainer"
-updated: "2026-12-22"
+updated: "2026-12-24"
 doc-id: "mb-76427b4a"
 ---
 # Mybizz-Subs — Architecture Explainer
@@ -45,9 +45,9 @@ Mybizz-Subs is its own application. Every feature it shares with other Mybizz ap
 ## 4. How a Member Joins and Pays
 
 1. A visitor opens the client's pricing page and presses Join on a plan.
-2. The visitor ticks the box accepting the client's Terms and Privacy Policy.
+2. The visitor ticks two boxes: the client's Terms and Privacy Policy, and the renewal consent.
 3. Stripe Checkout opens, on the client's own Stripe account. The visitor pays by card, or sets up a Direct Debit where the plan allows it.
-4. Stripe tells the client's copy that the payment succeeded. The copy creates the member, starts the membership, records the charge in the books, and emails the member a link to set a password for the members' area.
+4. Stripe tells the client's copy that the payment succeeded. The copy starts the membership, records the charge in the books, and emails the member a link to set a password for the members' area.
 5. At every renewal Stripe charges the member by itself, issues the invoice with the tax worked out, and tells the copy again. The copy records the charge and renews the membership.
 
 **Why Stripe Billing:** Stripe already does recurring charges, retries, card updates and tax correctly. Mybizz-Subs records what Stripe does instead of doing it again. The money goes straight to the client; Mybizz never holds it and takes no share of it.

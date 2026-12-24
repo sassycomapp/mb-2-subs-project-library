@@ -1,6 +1,6 @@
 ---
 title: "mb-2-subs-f-052-specification"
-updated: "2026-12-19"
+updated: "2026-12-24"
 doc-id: "mb-fd228072"
 ---
 # mb-2-subs-f-052 — Specification
@@ -11,7 +11,7 @@ Rule numbers are those of `scope.md`.
 
 ### 1.1 The access check (f-052.1)
 
-1. `can_access(contact, item)` returns True when the item has no `member_content` row, or when the contact has a membership on a plan in the row's `plan_ids` whose status is `active` or `cancelling`, or `past_due` with at least one `membership_charges` row `paid` (f-051). It reads the rows at every call and caches nothing.
+1. `can_access(contact, item_type, item)` returns True when the item has no `member_content` row, or when the contact has a membership on a plan in the row's `plan_ids` whose status is `active` or `cancelling`, or `past_due` with at least one `membership_charges` row `paid` (f-051). It reads the rows at every call and caches nothing.
 2. f-052 registers `can_access` with f-027 `register_access_guard(fn)`. Every public render of a page (f-027) and a post (f-030), every members-only file request and every course or lesson request calls it on the server.
 3. A refused item renders its teaser: title, excerpt (or the page's SEO description), the plans in `plan_ids` that are `on_sale` with their price and Join button (f-050), and "Already a member? Sign in".
 
@@ -40,7 +40,7 @@ Rule numbers are those of `scope.md`.
 
 ### 1.5 Personal data
 
-1. f-052 registers `lesson_progress` and `member_checkins` with f-009 `register_personal_data`, found by contact; erase mode `delete`.
+1. f-052 registers `lesson_progress` and `member_checkins` with f-009 `register_personal_data`, found by contact; erase mode `delete`. It registers `lesson_progress`.`contact_id` and `member_checkins`.`contact_id` with f-016 `register_contact_link`.
 
 ## 2. Server functions
 
@@ -80,4 +80,4 @@ Server-only: `can_access` and its registration; the registrations of 1.2 to 1.5.
 
 ## 6. Text and languages
 
-Teasers, the check-in results and the card in the viewer's language (f-006); content in the business language.
+Teasers in the business language; the check-in results and the card in the viewer's language (f-006); content in the business language.

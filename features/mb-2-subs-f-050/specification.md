@@ -1,6 +1,6 @@
 ---
 title: "mb-2-subs-f-050-specification"
-updated: "2026-12-19"
+updated: "2026-12-24"
 doc-id: "mb-20f41f69"
 ---
 # mb-2-subs-f-050 — Specification
@@ -21,7 +21,7 @@ Rule numbers are those of `scope.md`.
 ### 1.2 What a plan gives (f-050.2)
 
 1. Members-only content: f-052 `member_content.plan_ids` names the plans; the plan screen lists the content it opens.
-2. Bookings: f-050 registers `register_booking_price_rule("membership", "f-050", fn)` (f-031 1.10). `fn(contact, service, places)` finds the contact's membership in `active` or `cancelling` on a plan that covers the service (`booking_service_ids`, or every service when empty); the allowance is `booking_allowance` for group services (`is_group`) and `one_to_one_allowance` for one-to-one services; the used count is the contact's bookings of that kind in the current period (`memberships.current_period_start` to `current_period_end`) with `payment_option` `membership` that are not cancelled. It returns `membership` with the remaining allowance when at least `places` remain (always with an empty allowance, meaning unlimited), otherwise nothing.
+2. Bookings: f-050 registers `register_booking_price_rule("membership", "f-050", fn)` (f-031 1.10). `fn(contact, service, places, start_datetime)` finds the contact's membership in `active` or `cancelling` on a plan that covers the service (`booking_service_ids`, or every service when empty); the allowance is `booking_allowance` for group services (`is_group`) and `one_to_one_allowance` for one-to-one services; the used count is the contact's bookings of that kind in the current period (`memberships.current_period_start` to `current_period_end`) with `payment_option` `membership` that are not cancelled. It returns `membership` with the remaining allowance when at least `places` remain (always with an empty allowance, meaning unlimited), otherwise nothing.
 3. A booking cancelled within the service's window (f-031) returns to the allowance because it is no longer counted.
 4. Products: f-050 registers `member_discount_percent(contact)` with f-040 `register_line_discount`; it returns the `product_discount_percent` of the contact's `active` or `cancelling` membership (the highest when there are several), or 0, and f-040 `add_line` applies it to discountable variants (f-038).
 
@@ -73,4 +73,4 @@ Server-only: `member_discount_percent`, the booking price rule function, the reg
 
 ## 6. Text and languages
 
-Plan names and descriptions in the business language; the Join page's fixed texts, the renewal consent and the pre-contract information in the visitor's language (f-006).
+Plan names and descriptions in the business language; the Join page's fixed texts, the renewal consent and the pre-contract information in the business language (f-006).

@@ -51,13 +51,16 @@ Rule numbers are those of `scope.md`. Stripe calls and events follow [[[default:
 ### 1.5 Boxes, orders and records (f-051.5)
 
 1. On each paid period of a `box` plan, `create_box_order(membership, period)` places an f-040 order holding the period's `box_contents` (f-050) at no extra charge, the box being paid within the membership charge, with the member's `delivery_address` and `delivery_method` `shipping`. f-039 `reserve` with `for_record` `order:{id}` runs at once; a line that cannot be reserved raises a task for the Owner (f-021). Shipping is in the plan's price or a `shipping` order line (f-042); the label is bought through f-042.
-2. f-051 calls f-040 `register_order_item("membership", find_fn, on_placed, on_cancelled)`: an order holding a membership is paid by one Checkout Session in `subscription` mode with the order's other lines as one-time prices on the first invoice; f-051 handles that invoice's payment, which is the order's Paid Invoice (Stripe's), and calls f-040 `place_order`; `on_cancelled` cancels the subscription.
+2. f-051 calls f-040 `register_order_item("membership", find_fn, on_placed, on_cancelled)`: an order holding a membership is paid by one Checkout Session in `subscription` mode with the order's other lines as one-time prices on the first invoice; f-051 handles that invoice's payment, which is the order's Paid Invoice (Stripe's), and calls f-040 `place_order`; `on_cancelled` cancels the subscription and, on a consumer's withdrawal, refunds the line as in 1.3 step 4.
 3. f-051 calls f-035 `register_sales_documents("membership_charges", fn)`, so every charge enters the reports and exports under Stripe's invoice number.
 4. f-051 calls f-036 `register_dispute_evidence("membership", fn, on_closed)`: the plan, start date, acceptances (with the renewal consent), charges, the notices sent (f-037 `consumer_rights`), cancellation terms and f-052 check-ins; `on_closed` writes the outcome as a `membership_events` row.
 5. f-051 registers `membership_payment_failed`, `membership_recovered`, `membership_paused` and `membership_cancel_requested` with f-021 `register_event` (fields `plan_id`, `kind`), each fired with occurrence `{membership_id}:{date}`.
 6. Within My Membership (f-050's portal section, f-025) f-051 provides Payment method, Cancel, Withdraw cancellation and the charges list.
 7. f-051 writes `membership_summary` through f-005's summary task.
 8. At start-up f-051 registers with f-023 `register_voice_question` and `register_briefing_line` the membership renewals and the overdue members.
+9. f-051 registers `memberships` with f-009 `register_personal_data`, found through the contact; erase mode `anonymise` (`delivery_address` cleared; the row kept with its charges for the accounts, decision 34). It registers `memberships`.`contact_id` with f-016 `register_contact_link`.
+10. Every `membership_events` row also calls f-016 `add_contact_event(contact, "membership", membership, {event}, actor)`.
+11. At start-up f-051 registers the review triggers `membership_joined`, 30 days, `membership`, and `booking_completed` for group services, 0 days, `booking` (f-024 `register_review_trigger`); the cards `members`, `recurring_revenue` and `member_payments` (f-005 `register_card`); and the alert `failed_member_payments` (f-005 `register_alert`).
 
 ### 1.6 Membership settings
 
@@ -85,7 +88,7 @@ Server-only: the Stripe event handlers of 1.1 to 1.3; the tasks `pause_overdue_m
 | `memberships`, `membership_events` | f-052 access, portal, lists, f-037 notices | This feature only |
 | `membership_charges` | Reports (f-035), disputes (f-036), portal | Stripe handlers, manual billing |
 | `membership_summary` | Dashboard (f-005) | f-005's summary task |
-| `payments`, `invoices` (f-032) | Books | Through f-032 functions |
+| `payments`, `invoice` (f-032) | Books | Through f-032 functions |
 
 ## 4. Integrations
 
@@ -101,4 +104,4 @@ Server-only: the Stripe event handlers of 1.1 to 1.3; the tasks `pause_overdue_m
 
 ## 6. Text and languages
 
-Member emails and portal texts in the member's language (f-006); Stripe's pages in the browser's language.
+Member emails and portal texts in the member's language (f-006); Stripe Checkout in the language of the screen that opens it (f-006).

@@ -1,6 +1,6 @@
 ---
 title: "mb-2-subs-f-053-specification"
-updated: "2026-12-19"
+updated: "2026-12-24"
 doc-id: "mb-264be90c"
 ---
 # mb-2-subs-f-053 — Specification
@@ -41,7 +41,7 @@ Rule numbers are those of `scope.md`.
 |---|---|---|---|---|
 | `get_pricing_section` | Public | Section settings, visitor country | Plans with display prices | — |
 | `get_timetable` | Public | Dates (at most 4 weeks), classes | Sessions, public fields only | `invalid_range` |
-| `set_homepage_layout` | Owner, Manager | Layout | Page sections | `invalid_layout` |
+| `set_homepage_layout` | Owner, Manager | Layout | Page sections | `invalid` |
 
 Server-only: the section type registrations and the route registration.
 
@@ -64,4 +64,4 @@ None of its own.
 
 ## 6. Text and languages
 
-Default section texts and the timetable's fixed words in the visitor's language (f-006); class and plan names in the business language.
+Default section texts and the timetable's fixed words in the business language (f-006); class and plan names in the business language.
