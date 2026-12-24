@@ -1,6 +1,6 @@
 ---
 title: "mb-2-subs-f-051-schema"
-updated: "2026-12-19"
+updated: "2026-12-24"
 doc-id: "mb-6cd203a8"
 ---
 # mb-2-subs-f-051 — Schema
@@ -18,12 +18,13 @@ One member on one plan. Never deleted; the status changes.
 | `status` | string | `pending` / `active` / `past_due` / `paused` / `cancelling` (notice running) / `ended` |
 | `first_payment_clearing` | bool | Direct Debit joined with access at once while the first payment clears (`membership_dd_access` `at_once`) |
 | `pause_reason` | string | `non_payment` / `requested` |
-| `payment_route` | string | `stripe` (card or Direct Debit by Stripe Billing) / `manual` (bank transfer or cash against Mybizz invoices) |
+| `payment_route` | string | `stripe` (card or Direct Debit by Stripe Billing) / `manual` (bank transfer or cash against invoices the client issues to the member) |
 | `stripe_customer_id` | string | |
 | `stripe_subscription_id` | string | |
 | `currency` | string | The currency the member pays in |
 | `current_period_start` | date | |
 | `current_period_end` | date | |
+| `paid_up_to` | date | From an upload of existing members: no invoice for a period starting on or before it; empty otherwise |
 | `started_at` | datetime | |
 | `minimum_term_ends_on` | date | |
 | `cancel_requested_at` | datetime | |
@@ -76,7 +77,7 @@ Each period's charge, linking the membership to the common financial records.
 | `period_end` | date | |
 | `stripe_invoice_id` | string | `stripe` route: the invoice Stripe Billing issued |
 | `stripe_invoice_number` | string | The number the books record |
-| `invoice_id` | link → invoice | `manual` route: the Mybizz invoice for the period |
+| `invoice_id` | link → invoice | `manual` route: the client's invoice to the member for the period (f-032) |
 | `payment_ids` | links → payments | |
 | `order_id` | link → sales_orders | `box` plans: the period's box order |
 | `status` | string | `open` / `paid` / `failed` / `void` |

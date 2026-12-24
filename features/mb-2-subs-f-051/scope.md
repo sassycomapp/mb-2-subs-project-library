@@ -1,6 +1,6 @@
 ---
 title: "mb-2-subs-f-051-scope"
-updated: "2026-12-22"
+updated: "2026-12-24"
 doc-id: "mb-3077ed38"
 ---
 # mb-2-subs-f-051 — Scope
@@ -26,9 +26,10 @@ Takes and keeps a member's recurring payments on the client's own Stripe account
 4. A failed payment marks the membership overdue, sends the member a link to update the payment method, gives the team a task, and fires its event. A membership still unpaid after the client's grace period is paused with its access.
 5. The member cancels online in the customer portal at any time (Subs Hard Rule 5). The membership ends at the end of the period in which the plan's notice runs out, never before the minimum term ends, unless the member exercises a cooling-off right (f-037), which ends it at once with the refund the rule set gives.
 6. Team members upgrade, downgrade, pause, resume and cancel memberships; Stripe prorates plan changes. A price change of the plan reaches each member only at the renewal after its date (f-050).
-7. A member paying by bank transfer or cash is billed by a Mybizz invoice each period, at the period's start; a team member records the payment.
-8. Each paid period of a box plan creates that period's box order, reserving stock at once; a box that cannot be filled raises a task.
+7. A member paying by bank transfer or cash is billed by the client, with an invoice from the client's instance each period, at the period's start; a team member records the payment.
+8. Each paid period of a box plan creates that period's box order, reserving stock at once, including a period an uploaded member paid for ahead; a box that cannot be filled raises a task.
 9. A membership is never deleted and nothing about it is overwritten: every change is a history row with its actor (Subs Hard Rule 6). Charges are kept 10 years (decision 34).
+10. The client can upload its existing members, each landing on a plan and paying the client by bank transfer or cash. A member who has paid ahead has a "paid up to" date, and the first invoice is raised from the day after it; a member with none is invoiced on the day of the upload. Before an upload the team member confirms that these members already agreed to the client's terms and to renewal.
 
 ## Limits
 

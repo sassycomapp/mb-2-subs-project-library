@@ -45,8 +45,9 @@ Rule numbers are those of `scope.md`. Stripe calls and events follow [[[default:
 ### 1.4 Manual payers (f-051.4)
 
 1. A team member creates a membership with `payment_route` `manual` (Owner, Manager, Admin), recording the acceptances the member gave.
-2. The task `bill_manual_memberships` (hourly in UTC, acting once per local date in `business_profile.timezone` at local 02:00 or later, `config.membership_billing_last_run`) creates each period's Mybizz invoice (f-032 `issue_invoice`) on the period's start date, never before, and its `membership_charges` row; the payment is recorded by f-032 `record_manual_payment`.
+2. The task `bill_manual_memberships` (hourly in UTC, acting once per local date in `business_profile.timezone` at local 02:00 or later, `config.membership_billing_last_run`) creates each period's invoice from the client to the member (f-032 `issue_invoice`) on the period's start date, never before, and its `membership_charges` row; the payment is recorded by f-032 `record_manual_payment`.
 3. An invoice unpaid past its terms plus `membership_grace_days` pauses the membership as 1.2 step 5, without Stripe.
+4. Uploading existing members: `import_members(file, mapping, marketing_consent, terms_confirmed)` is refused `confirmation_needed` unless the team member has ticked that these members already agreed to the client's terms and to renewal; the confirmation, with the user and time, goes to the activity log (f-001). It runs as f-016 `import_contacts` does (specification 1.5), with the mapping also naming each row's plan, an optional "paid up to" date and, for a `box` plan, the delivery address. Each row whose plan name matches a plan that is `on_sale` or `retired` gets an `active` membership with `payment_route` `manual`, its period starting on the day of the upload, and a `joined` event row. With a "paid up to" date of that day or later, `paid_up_to` and `current_period_end` take it, and `bill_manual_memberships` raises no invoice for a period starting on or before it. For a `box` plan the same task calls `create_box_order` (1.5 step 1) for each prepaid period still to start: the start dates are counted back from the day after `paid_up_to` in the plan's intervals, and those on or after the day of the upload each get a box. Otherwise the first invoice is raised on the day of the upload. A row is refused, with the reason, for an unknown plan, a `box` plan with no address, or a contact already holding a live membership on that plan. The upload screen shows this notice at every upload, above the confirmation, in the reader's language (all five languages): "For box plans: boxes for time already paid follow the billing dates. Example, for a monthly plan: a customer uploaded on 10 January and paid up to 31 March gets boxes on 1 February and 1 March. The January box is taken as already sent." An upload records no f-026 acceptance for a member and does not fire `membership_joined`.
 
 ### 1.5 Boxes, orders and records (f-051.5)
 
@@ -61,6 +62,7 @@ Rule numbers are those of `scope.md`. Stripe calls and events follow [[[default:
 9. f-051 registers `memberships` with f-009 `register_personal_data`, found through the contact; erase mode `anonymise` (`delivery_address` cleared; the row kept with its charges for the accounts, decision 34). It registers `memberships`.`contact_id` with f-016 `register_contact_link`.
 10. Every `membership_events` row also calls f-016 `add_contact_event(contact, "membership", membership, {event}, actor)`.
 11. At start-up f-051 registers the review triggers `membership_joined`, 30 days, `membership`, and `booking_completed` for group services, 0 days, `booking` (f-024 `register_review_trigger`); the cards `members`, `recurring_revenue` and `member_payments` (f-005 `register_card`); and the alert `failed_member_payments` (f-005 `register_alert`).
+12. f-051 registers the segment rule `membership_status` with f-016 `register_segment_rule` and the built-in segments Active members (`active`, `cancelling`), Paused members (`paused`, `pause_reason` `requested`), Overdue members (`past_due`, or `paused` for `non_payment`) and Former members (`ended`) with `register_prebuilt_segment`; the names exist in the five languages.
 
 ### 1.6 Membership settings
 
@@ -76,6 +78,7 @@ Rule numbers are those of `scope.md`. Stripe calls and events follow [[[default:
 | `payment_method_link` | Customer (own membership) | Membership | Stripe portal address | `stripe_error` |
 | `change_plan`, `pause_membership`, `resume_membership`, `cancel_membership` | Owner, Manager, Admin | Membership, values | Membership | `stripe_error` |
 | `create_manual_membership` | Owner, Manager, Admin | Contact, plan, acceptances | Membership | — |
+| `import_members` | Owner, Manager, Admin | File, mapping, `marketing_consent`, `terms_confirmed` | Task id | `confirmation_needed`, `not_allowed`, `file_invalid`, `imports_paused` |
 | `save_membership_settings` | Owner, Manager | Settings of 1.6 | Settings | `invalid_field` |
 | `list_memberships`, `get_membership` | Team members | Filters | Memberships with history | — |
 

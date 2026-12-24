@@ -1,6 +1,6 @@
 ---
 title: "mb-2-subs-f-051-tests"
-updated: "2026-12-22"
+updated: "2026-12-24"
 doc-id: "mb-c999d593"
 ---
 # mb-2-subs-f-051 — Acceptance tests
@@ -27,7 +27,7 @@ Rule numbers are those of `scope.md`; groups are those of [[[default:test-suite/
 | f-051-AT-16 | The Stripe portal session | Open Payment method | Only payment methods and invoices offered; no cancel or plan change | 5 | SC |
 | f-051-AT-17 | A member on £40 | A Manager changes the plan to £60 | Stripe prorates; `plan_changed` with both plans | 6 | IN |
 | f-051-AT-18 | A plan price change with its date reached | Run `apply_scheduled_prices` | Each subscription on the new Price from its next renewal, no proration | 6 | LG |
-| f-051-AT-19 | A manual member, monthly | Period start | One Mybizz invoice dated that day, not before; `membership_charges` linked | 7 | LG |
+| f-051-AT-19 | A manual member, monthly | Period start | One invoice from the client to the member, dated that day, not before; `membership_charges` linked | 7 | LG |
 | f-051-AT-20 | A box plan with contents set | A period is paid | One order with the box lines, stock reserved; a short line raises a task | 8 | LG |
 | f-051-AT-21 | An order with a membership and a product | Pay | One Checkout in `subscription` mode; the product on the first invoice; `place_order` called once | 8 | IN |
 | f-051-AT-22 | Charges in a month | Run the sales report (f-035) | Every charge listed under Stripe's invoice number | 9 | IN |
@@ -35,3 +35,8 @@ Rule numbers are those of `scope.md`; groups are those of [[[default:test-suite/
 | f-051-AT-24 | A team member | Try to delete a membership | No delete exists; ending writes `ended` and keeps every row | 9 | DM |
 | f-051-AT-26 | An Auckland client; a price change dated 1 March; a subscription renewing 28 February local time | Run `apply_scheduled_prices` every hour of 28 February UTC and local | The 28 February renewal is charged at the old price; the new Price applies from the next renewal | 6 | BR |
 | f-051-AT-25 | Another customer's membership id | Call `request_cancellation` | Refused | 5 | SC |
+| f-051-AT-27 | A file of two members on Gold: one paid up to 31 March, one with no date | Upload it on 10 January, then run `bill_manual_memberships` daily to 1 April | Both are `active` on the `manual` route; the second is invoiced on 10 January; the first has no invoice before 1 April and one on 1 April | 10 | LG |
+| f-051-AT-28 | A file naming a plan that does not exist | Upload it | The row is refused with the reason; no membership is made | 10 | BR |
+| f-051-AT-29 | A valid file; the confirmation not ticked | Upload it | `confirmation_needed`; no contact or membership is made | 10 | SC |
+| f-051-AT-30 | An uploaded member of a monthly box plan, paid up to 31 March, uploaded on 10 January | Run `bill_manual_memberships` daily to 1 April | Box orders are made on 1 February and 1 March with no invoice; the first invoice is on 1 April | 8, 10 | LG |
+| f-051-AT-31 | A client with a box plan | Open the member upload, upload, then open it again | The notice about boxes for paid-ahead time shows above the confirmation each time | 10 | LG |
