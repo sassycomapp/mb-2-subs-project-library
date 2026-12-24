@@ -30,3 +30,4 @@ Rule numbers are those of `scope.md`; groups are those of [[[default:test-suite/
 | f-050-AT-19 | Sample plans and members outside demo mode | Read the active-members usage figure | No sample member counted | 1 | DM |
 | f-050-AT-20 | A member joins and later ends | Both transitions | `membership_joined` and `membership_ended` fired once each | 2 | IN |
 | f-050-AT-21 | A plan on sale; a member signed in to the customer portal | Read the Join page; open My Membership | The Join page says how to cancel online; My Membership shows Cancel, which starts the cancellation without contacting the business | 7 | BR |
+| f-050-AT-22 | A guest who types a member's email at checkout | Add a discountable product | No member discount | 3 | SC |
