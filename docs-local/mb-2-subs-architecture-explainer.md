@@ -33,7 +33,7 @@ Every client has its own copy of Mybizz-Subs, with its own database, on its own 
 
 ## 3. Built From the Global Designs
 
-Mybizz-Subs is its own application. Every feature it shares with other Mybizz applications (website, CRM, email, invoicing, accounts, AI, voice, booking, the selling module and shipping) is designed once in `project-library-global`, and Mybizz-Subs builds its own instance of each from that design.
+Mybizz-Subs is its own application. Every feature it shares with other Mybizz applications (website, CRM, email, invoicing, accounts, AI, voice, booking, the selling module, shipping and the front desk) is designed once in `project-library-global`, and Mybizz-Subs builds its own instance of each from that design.
 
 - Mybizz-Subs builds only the global features a membership business needs; session packages, orders for delivered work and time tracking are not among them.
 - The membership features are then added: plans, recurring billing, member access and the membership website layouts.

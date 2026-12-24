@@ -171,7 +171,9 @@ client_code/
   landing_pages/  layouts/        onboarding/     public_pages/
   settings/       shared/         reviews/        portal/
   ai/             support/        inbox/          sales/
-  accounts/       selling/        shipping/
+  accounts/       products/       inventory/      storefront/
+  orders/         shipping/       knowledge/      webchat/
+  queue/
   plans/          memberships/    member_access/
 
 server_code/
@@ -181,13 +183,14 @@ server_code/
   server_ai/         server_storage/    server_inbox/      server_support/
   server_management/ server_sales/      server_accounts/   server_selling/
   server_shipping/   server_plans/      server_memberships/ server_access/
+  server_knowledge/  server_webchat/    server_channels/   server_pipeline/
 ```
 
 - `plans/` and `server_plans/` hold f-050: plans, box contents and the Stripe product and price for each plan.
 - `memberships/` and `server_memberships/` hold f-051: joining, the Stripe Billing webhooks, renewals, pauses, plan changes, cancellations and the manual payment route.
 - `member_access/` and `server_access/` hold f-052: the access check, members-only content, courses, the membership card and check-in.
 - `server_payments/` holds invoices, payments, refunds and the Stripe gateway, as the global design of f-032 sets out; `server_memberships/` calls it and never calls Stripe for payments of its own outside Stripe Billing.
-- `selling/` and `server_selling/` hold the selling module (f-038 to f-041); `shipping/` and `server_shipping/` hold Easyship (f-042).
+- `products/`, `inventory/`, `orders/`, `storefront/` and `server_selling/` hold the selling module (f-038 to f-041); `shipping/` and `server_shipping/` hold Easyship (f-042).
 - `shared/translations/` holds one phrase file per app language (f-006).
 
 ---
@@ -217,6 +220,8 @@ Inbox                              (every team member; unread count)
   Services                         (always)
   Products                         (always)
   Orders                           (always)
+  New order                        (always)
+  Collections                      (always)
   Shipments                        (box plans or posted orders in use)
   Pipeline                         (always)
   Quotes                           (always)
@@ -226,6 +231,8 @@ Inbox                              (every team member; unread count)
   Campaigns                        (marketing_enabled)
   Broadcasts                       (marketing_enabled)
   Segments                         (marketing_enabled)
+  Capture forms                    (Owner / Manager)
+  Knowledge                        (always)
   Tasks                            (always)
   Automations                      (marketing_enabled)
   Reviews                          (always)
@@ -239,12 +246,13 @@ Inbox                              (every team member; unread count)
 ▼ Finance & Reports
   Invoices                         (always)
   Payments                         (always)
+  Disputes                         (Owner / Manager)
   Expenses                         (always)
   Accounts                         (always)
   Reports                          (always)
   Analytics                        (always)
 Settings                           (Owner / Manager only)
-Vault                              (Owner only)
+Vault                              (Owner only; the Vault tab of Settings)
 Help                               (every team member)
 [Sign out — bottom of sidebar, all roles]
 ```
@@ -259,6 +267,7 @@ My Content                         (the plan includes content)
 My Orders                          (always)
 My Invoices                        (always)
 My Reviews                         (always)
+Withdraw                           (clients with EU consumers)
 Account                            (always)
 [Sign out — bottom of sidebar]
 ```
@@ -318,6 +327,7 @@ Every global feature is built to its one design in `project-library-global`, in 
 | f-037 | Consumer protection rule sets | As designed; a plan's notice period and minimum term are checked against the member's country's rule set at joining. |
 | f-038 to f-041 | Selling module | As designed; a plan's `product_discount_percent` applies to a member's product orders. |
 | f-042 | Shipping by Easyship | As designed, for box orders and posted product orders (section 12.7). |
+| f-043 to f-049 | Front desk: knowledge, webchat with voice, WhatsApp, SMS, enquiry handling, approval modes and the action queue | As designed, with AI on Mybizz's keys (f-022.1). |
 
 ---
 
