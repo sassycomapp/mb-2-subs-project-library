@@ -1,6 +1,6 @@
 ---
 title: "mb-2-subs-concept"
-updated: "2026-12-23"
+updated: "2026-12-25"
 doc-id: "mb-9c100f5e"
 ---
 # Mybizz-Subs — Concept
@@ -155,7 +155,7 @@ Mybizz-Subs is built through PDLF, by the method in section 3 of `mybizz-suite-d
 |---|---|
 | Renewal payments fail | Stripe retries the payment, the member receives a card-update link, the Owner sees overdue members, and a membership still unpaid after the grace period is paused with its access (f-051) |
 | Consumer subscription law varies by country | Consumer protection rule sets per country (f-037), and online cancellation as easy as joining (Hard Rule 5) |
-| Disputes, chargebacks and Direct Debit claims | Disputes arrive with deadlines, alerts and an evidence pack (f-036) |
+| Disputes, chargebacks and Direct Debit claims | Card disputes arrive with deadlines, alerts and an evidence pack; Direct Debit claims are shown and recorded (f-036) |
 | Providers change terms or prices | The client's own Stripe and Easyship accounts carry the providers' terms; Stripe is the one payment provider of every Mybizz application |
 | Load spikes, such as members booking classes when a timetable opens | Each client runs in a separate container, and a client that outgrows a standard client instance moves to the Enterprise plan on a dedicated server |
 
