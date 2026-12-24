@@ -1,6 +1,6 @@
 ---
 title: "mb-2-subs-f-051-specification"
-updated: "2026-12-22"
+updated: "2026-12-24"
 doc-id: "mb-68946670"
 ---
 # mb-2-subs-f-051 — Specification
@@ -57,6 +57,7 @@ Rule numbers are those of `scope.md`. Stripe calls and events follow [[[default:
 5. f-051 registers `membership_payment_failed`, `membership_recovered`, `membership_paused` and `membership_cancel_requested` with f-021 `register_event` (fields `plan_id`, `kind`), each fired with occurrence `{membership_id}:{date}`.
 6. Within My Membership (f-050's portal section, f-025) f-051 provides Payment method, Cancel, Withdraw cancellation and the charges list.
 7. f-051 writes `membership_summary` through f-005's summary task.
+8. At start-up f-051 registers with f-023 `register_voice_question` and `register_briefing_line` the membership renewals and the overdue members.
 
 ### 1.6 Membership settings
 
