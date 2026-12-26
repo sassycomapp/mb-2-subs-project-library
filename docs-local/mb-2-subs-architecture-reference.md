@@ -1,6 +1,6 @@
 ---
 title: "mb-2-subs-architecture-reference"
-updated: "2026-12-25"
+updated: "2026-12-26"
 doc-id: "mb-a61f64ec"
 ---
 # Mybizz-Subs — Architecture Reference
@@ -155,7 +155,7 @@ Procedure detail: [[[default:specifications-global/spec-client-activation-runboo
 - The Mybizz-Subs features (f-050 to f-053) are built from this project library.
 - Agents work in the local copy of App 1; the developer pushes to GitHub; Anvil syncs from GitHub.
 - Changes made in the Anvil Designer are pulled into the local copy before any agent edits code.
-- Server functions for a feature are written first; then `mb-form-builder` builds the feature's forms from the approved screen requirements; then the Anvil agent wires the forms to the server functions.
+- Server functions for a feature are written first; then `mb-form-builder` builds the feature's forms from the approved screen requirements; then Claude Code wires the forms to the server functions, and a helper reviews the wiring.
 - This workflow applies to App 1 only (section 2).
 
 ---
